@@ -54,12 +54,7 @@
       --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Cairo', 'Inter', sans-serif;
@@ -71,545 +66,150 @@
       padding-bottom: 40px;
     }
 
-    html[lang="en"] body {
-      font-family: 'Inter', 'Cairo', sans-serif;
-    }
+    html[lang="en"] body { font-family: 'Inter', 'Cairo', sans-serif; }
 
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 760px; margin: 0 auto; padding: 16px; }
 
-    /* Top Bar */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow); flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #059669, #10b981); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
     }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.3px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-title { font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 7px 12px; font-family: inherit; font-size: 13px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
+    .icon-btn.install-highlight { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .icon-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .icon-btn.install-highlight {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .icon-btn.install-highlight:hover {
-      background: var(--primary-hover);
-      color: #fff;
-    }
-
-    /* Welcome Header */
     .welcome-card {
       background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 18px;
+      color: #ffffff; border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
       box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.35);
-      position: relative;
-      overflow: hidden;
     }
-
-    .welcome-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .welcome-title {
-      font-size: 22px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .welcome-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .welcome-title { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .edit-name-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      transition: background 0.2s;
+      background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 32px; height: 32px;
+      border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
 
-    .edit-name-btn:hover {
-      background: rgba(255, 255, 255, 0.32);
-    }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .summary-box { background: rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 12px; }
+    .summary-label { font-size: 12px; opacity: 0.9; margin-bottom: 2px; }
+    .summary-val { font-size: 16px; font-weight: 800; }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .summary-box {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(6px);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .summary-label {
-      font-size: 12px;
-      opacity: 0.9;
-      margin-bottom: 2px;
-    }
-
-    .summary-val {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    /* 3 Main Cards */
-    .nav-cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
+    .nav-cards { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
     .nav-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, border-color 0.2s;
-      text-align: start;
-      width: 100%;
-      font-family: inherit;
-      color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      cursor: pointer; box-shadow: var(--shadow); text-align: start; width: 100%; font-family: inherit; color: var(--text);
     }
-
-    .nav-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .nav-card-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
+    .nav-card-left { display: flex; align-items: center; gap: 16px; }
     .nav-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      flex-shrink: 0;
+      width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center;
+      justify-content: center; font-size: 24px; flex-shrink: 0;
     }
-
     .nav-icon.c1 { background: var(--accent-soft); color: var(--accent); }
     .nav-icon.c2 { background: var(--warning-soft); color: var(--warning); }
     .nav-icon.c3 { background: var(--primary-soft); color: var(--primary); }
+    .nav-card-title { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+    .nav-card-desc { font-size: 13px; color: var(--text-muted); }
+    .nav-arrow { font-size: 20px; color: var(--text-muted); font-weight: 700; }
 
-    .nav-card-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
-
-    .nav-card-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .nav-arrow {
-      font-size: 20px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    /* Section Header */
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .back-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
     }
+    .section-title { font-size: 20px; font-weight: 800; }
 
-    .back-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .section-title {
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    /* Cards & Forms */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
     }
+    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 700; color: var(--text-muted); }
 
     input, select {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      width: 100%;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 14px; outline: none; width: 100%;
     }
-
-    input:focus, select:focus {
-      border-color: var(--primary);
-    }
+    input:focus, select:focus { border-color: var(--primary); }
 
     .btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.2s;
+      background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 11px 18px;
+      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
 
-    .btn:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--surface-alt);
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .btn-danger:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
-
-    /* Progress Bars */
-    .progress-wrap {
-      background: var(--surface-alt);
-      height: 10px;
-      border-radius: 99px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .progress-bar {
-      height: 100%;
-      border-radius: 99px;
-      background: var(--primary);
-      transition: width 0.35s ease;
-    }
-
+    .progress-wrap { background: var(--surface-alt); height: 10px; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { height: 100%; border-radius: 99px; background: var(--primary); transition: width 0.35s ease; }
     .progress-bar.warn { background: var(--warning); }
     .progress-bar.over { background: var(--danger); }
 
-    /* Category & Item Rows */
-    .item-box {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
+    .item-box { border: 1px solid var(--border); background: var(--surface-alt); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-    .item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
+    .badge { padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; }
     .badge-ok { background: var(--primary-soft); color: var(--primary); }
     .badge-warn { background: var(--warning-soft); color: var(--warning); }
     .badge-over { background: var(--danger-soft); color: var(--danger); }
 
-    /* Filter Pills */
-    .filter-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .filter-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 9px 6px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 9px 6px; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
     }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Transaction Row */
     .tx-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 8px;
-      background: var(--surface-alt);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; background: var(--surface-alt);
     }
+    .tx-info { display: flex; flex-direction: column; gap: 2px; }
+    .tx-cat { font-weight: 800; font-size: 14px; }
+    .tx-meta { font-size: 12px; color: var(--text-muted); }
+    .tx-right { display: flex; align-items: center; gap: 10px; }
+    .tx-amount { font-weight: 800; font-size: 15px; color: var(--danger); }
 
-    .tx-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .tx-cat {
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .tx-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .tx-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .tx-amount {
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--danger);
-    }
-
-    /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; width: 100%; max-width: 420px; box-shadow: var(--shadow);
     }
-
     .hidden { display: none !important; }
-
-    .footer-tools {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 24px;
-      flex-wrap: wrap;
-    }
+    .footer-tools { display: flex; justify-content: center; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 
     @media (max-width: 520px) {
-      .summary-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .filter-pills {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .summary-grid, .form-grid { grid-template-columns: 1fr; }
+      .filter-pills { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Top Bar -->
     <header class="topbar">
       <div class="brand" onclick="navigate('home')">
         <div class="brand-logo">$</div>
@@ -625,13 +225,12 @@
       </div>
     </header>
 
-    <!-- HOME VIEW -->
     <main id="view-home">
       <section class="welcome-card">
         <div class="welcome-row">
           <div class="welcome-title">
             <span id="welcome-text">أهلاً يا يوسف</span>
-            <button class="edit-name-btn" onclick="openNameModal()" title="Edit Name">✏️</button>
+            <button class="edit-name-btn" onclick="openNameModal()">✏️</button>
           </div>
         </div>
         <div class="summary-grid">
@@ -691,7 +290,6 @@
       </div>
     </main>
 
-    <!-- SECTION 1: ORGANIZE EXPENSES -->
     <main id="view-organize" class="hidden">
       <div class="section-header">
         <h2 class="section-title" data-i18n="nav1Title">تنظيم المصاريف</h2>
@@ -735,14 +333,12 @@
       </div>
     </main>
 
-    <!-- SECTION 2: MONTHLY SPENDING -->
     <main id="view-spending" class="hidden">
       <div class="section-header">
         <h2 class="section-title" data-i18n="nav2Title">اللي تم صرفه في الشهر</h2>
         <button class="back-btn" onclick="navigate('home')" data-i18n="backHome">الرئيسية</button>
       </div>
 
-      <!-- Time Filter -->
       <div class="filter-pills">
         <button class="pill" data-days="7" onclick="setFilterDays(7)" data-i18n="filter7">آخر أسبوع</button>
         <button class="pill" data-days="14" onclick="setFilterDays(14)" data-i18n="filter14">آخر أسبوعين</button>
@@ -792,7 +388,6 @@
       </div>
     </main>
 
-    <!-- SECTION 3: WISHLIST & SAVINGS -->
     <main id="view-wishlist" class="hidden">
       <div class="section-header">
         <h2 class="section-title" data-i18n="nav3Title">قائمة المشتريات والادخار</h2>
@@ -848,7 +443,6 @@
     </main>
   </div>
 
-  <!-- Name Edit Modal -->
   <div class="modal-backdrop" id="name-modal">
     <div class="modal">
       <h3 style="margin-bottom: 12px;" data-i18n="editNameModalTitle">تعديل اسم المستخدم</h3>
@@ -863,7 +457,6 @@
     </div>
   </div>
 
-  <!-- Install Guide Modal -->
   <div class="modal-backdrop" id="install-modal">
     <div class="modal">
       <h3 style="margin-bottom: 10px;" data-i18n="installModalTitle">تثبيت Money Track على موبايلك</h3>
@@ -875,15 +468,12 @@
   </div>
 
   <script>
-    // --- PWA Dynamic Icon & Manifest Generation ---
-    (function setupPWA() {
+    (function setupIcon() {
       try {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
-
-        // Background gradient
         const grad = ctx.createLinearGradient(0, 0, 512, 512);
         grad.addColorStop(0, '#059669');
         grad.addColorStop(1, '#047857');
@@ -891,37 +481,18 @@
         ctx.beginPath();
         ctx.roundRect(0, 0, 512, 512, 110);
         ctx.fill();
-
-        // Inner wallet/card accent
         ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
         ctx.beginPath();
         ctx.roundRect(76, 116, 360, 280, 48);
         ctx.fill();
-
-        // Dollar / Currency symbol
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 210px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('$', 256, 265);
-
         const iconUrl = canvas.toDataURL('image/png');
         document.getElementById('apple-icon').href = iconUrl;
         document.getElementById('favicon').href = iconUrl;
-
-        const manifest = {
-          name: 'Money Track',
-          short_name: 'Money Track',
-          start_url: './',
-          display: 'standalone',
-          background_color: '#0b1120',
-          theme_color: '#059669',
-          icons: [
-            { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        document.getElementById('manifest-link').href = URL.createObjectURL(blob);
       } catch (e) {}
     })();
 
@@ -941,12 +512,12 @@
       const bodyEl = document.getElementById('install-modal-body');
       if (state.lang === 'ar') {
         bodyEl.innerHTML = isIOS
-          ? 'افتح التطبيق في متصفح <b>Safari</b>، اضغط على زر المشاركة <b>(Share)</b> بالأسفل، ثم اختر <b>"إضافة إلى الشاشة الرئيسية" (Add to Home Screen)</b>.'
-          : 'افتح التطبيق في <b>Google Chrome</b>، اضغط على القائمة <b>(⋮)</b> بالأعلى، ثم اختر <b>"تثبيت التطبيق" (Install app)</b> أو <b>"الإضافة إلى الشاشة الرئيسية"</b>.';
+          ? 'افتح التطبيق في متصفح <b>Safari</b>، اضغط على زر المشاركة <b>(Share)</b> بالأسفل، ثم اختر <b>"إضافة إلى الشاشة الرئيسية"</b>.'
+          : 'افتح التطبيق في <b>Brave</b> أو <b>Chrome</b>، اضغط على القائمة <b>(⋮)</b>، ثم اختر <b>"Install app"</b> أو <b>"Add to Home screen"</b>.';
       } else {
         bodyEl.innerHTML = isIOS
-          ? 'Open this page in <b>Safari</b>, tap the <b>Share</b> button at the bottom, and select <b>"Add to Home Screen"</b>.'
-          : 'Open this page in <b>Google Chrome</b>, tap the <b>(⋮)</b> menu at the top, and choose <b>"Install app"</b> or <b>"Add to Home screen"</b>.';
+          ? 'Open in <b>Safari</b>, tap <b>Share</b>, and select <b>"Add to Home Screen"</b>.'
+          : 'Open in <b>Brave</b> or <b>Chrome</b>, tap <b>(⋮)</b>, and choose <b>"Install app"</b>.';
       }
       document.getElementById('install-modal').classList.add('open');
     }
@@ -955,7 +526,6 @@
       document.getElementById('install-modal').classList.remove('open');
     }
 
-    // --- State & Storage ---
     const STORAGE_KEY = 'money_track_v1';
     const todayStr = () => new Date().toISOString().split('T')[0];
 
@@ -989,164 +559,83 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
-      } catch {
+      } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
       }
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
-    // --- Localization & Formatting ---
     const i18n = {
       ar: {
-        welcome: 'أهلاً يا',
-        installTop: 'تثبيت',
-        monthlyBudgetLabel: 'الميزانية الشهرية',
-        monthlySpentLabel: 'مصاريف الشهر',
-        totalSavedLabel: 'إجمالي الادخار',
-        nav1Title: 'تنظيم المصاريف',
-        nav1Desc: 'حدد ميزانيتك الشهرية وقسّمها على فئات الصرف',
-        nav2Title: 'اللي تم صرفه في الشهر',
-        nav2Desc: 'سجّل مصاريفك وفلترها بالأسبوع أو أسبوعين أو ٣ أو شهر',
-        nav3Title: 'قائمة المشتريات والادخار',
-        nav3Desc: 'سجّل الحاجات اللي عايز تشتريها وتابع تحويشك ليها',
-        installAppBtn: '📲 تثبيت التطبيق على الموبايل',
-        resetBtn: 'تصفير البيانات والبدء من جديد',
-        backHome: 'الرئيسية →',
-        setBudgetTitle: 'الميزانية الشهرية الإجمالية',
-        budgetInputLabel: 'المبلغ المتاح للشهر',
-        saveBudgetBtn: 'حفظ الميزانية',
-        addCategoryTitle: 'إضافة فئة مصاريف جديدة',
-        catNameLabel: 'اسم الفئة (مثلاً: أكل، مواصلات)',
-        catLimitLabel: 'الحد المخصص للفئة',
-        addCatBtn: '+ إضافة الفئة',
+        welcome: 'أهلاً يا', installTop: 'تثبيت', monthlyBudgetLabel: 'الميزانية الشهرية',
+        monthlySpentLabel: 'مصاريف الشهر', totalSavedLabel: 'إجمالي الادخار',
+        nav1Title: 'تنظيم المصاريف', nav1Desc: 'حدد ميزانيتك الشهرية وقسّمها على فئات الصرف',
+        nav2Title: 'اللي تم صرفه في الشهر', nav2Desc: 'سجّل مصاريفك وفلترها بالأسبوع أو أسبوعين أو ٣ أو شهر',
+        nav3Title: 'قائمة المشتريات والادخار', nav3Desc: 'سجّل الحاجات اللي عايز تشتريها وتابع تحويشك ليها',
+        installAppBtn: '📲 تثبيت التطبيق على الموبايل', resetBtn: 'تصفير البيانات والبدء من جديد',
+        backHome: 'الرئيسية →', setBudgetTitle: 'الميزانية الشهرية الإجمالية',
+        budgetInputLabel: 'المبلغ المتاح للشهر', saveBudgetBtn: 'حفظ الميزانية',
+        addCategoryTitle: 'إضافة فئة مصاريف جديدة', catNameLabel: 'اسم الفئة (مثلاً: أكل، مواصلات)',
+        catLimitLabel: 'الحد المخصص للفئة', addCatBtn: '+ إضافة الفئة',
         categoriesListTitle: 'متابعة ميزانية الفئات (الشهر الحالي)',
-        filter7: 'آخر أسبوع',
-        filter14: 'آخر أسبوعين',
-        filter21: 'آخر ٣ أسابيع',
-        filter30: 'شهر كامل',
-        logExpenseTitle: 'تسجيل مصروف جديد',
-        amountLabel: 'المبلغ',
-        categoryLabel: 'الفئة',
-        dateLabel: 'التاريخ',
-        noteLabel: 'ملاحظة (اختياري)',
-        addExpBtn: '+ تسجيل المصروف',
-        txHistoryTitle: 'سجل المصروفات',
-        exportBtn: 'تصدير Excel / CSV',
-        totalSavedBanner: 'إجمالي المبلغ اللي حوشته لكل الأهداف',
-        totalRemainingBanner: 'المتبقي لتحقيق كل الأهداف',
-        addGoalTitle: 'إضافة حاجة عايز تشتريها',
-        goalNameLabel: 'اسم الحاجة',
-        goalTargetLabel: 'السعر المستهدف',
-        goalInitialLabel: 'مبلغ محوّش حالياً (اختياري)',
-        goalPriorityLabel: 'الأولوية',
-        prioHigh: 'عالية',
-        prioMed: 'متوسطة',
-        prioLow: 'عادية',
-        addGoalBtn: '+ إضافة للقائمة',
-        goalsListTitle: 'أهداف الشراء والادخار',
-        editNameModalTitle: 'تعديل اسم المستخدم',
-        enterNameLabel: 'اكتب اسمك',
-        cancelBtn: 'إلغاء',
-        saveBtn: 'حفظ',
-        installModalTitle: 'تثبيت Money Track على موبايلك',
-        okBtn: 'فهمت',
-        currency: 'ج.م',
-        spentOf: 'مصروف',
-        fromLimit: 'من أصل',
-        overLimit: 'تجاوزت الحد!',
-        withinLimit: 'في الأمان',
-        allocatedInfo: 'الموزع على الفئات:',
-        unallocatedInfo: 'المتبقي بدون توزيع:',
-        periodPrefix: 'إجمالي المصروفات',
-        noExpenses: 'لا توجد مصروفات مسجلة في هذه الفترة.',
-        noGoals: 'لا توجد أهداف شراء مسجلة بعد.',
-        savedLabel: 'محوّش:',
-        remainingLabel: 'متبقي:',
-        addSavingsPrompt: 'أدخل المبلغ الذي تريد إضافته للتحويش:',
-        purchasedBtn: 'تم الشراء ✓',
-        addSaveBtn: '+ تحويش',
-        deleteConfirm: 'هل أنت متأكد من الحذف؟',
-        resetConfirm: 'سيتم مسح جميع البيانات التجريبية والحالية للبدء من الصفر. هل أنت متأكد؟'
+        filter7: 'آخر أسبوع', filter14: 'آخر أسبوعين', filter21: 'آخر ٣ أسابيع', filter30: 'شهر كامل',
+        logExpenseTitle: 'تسجيل مصروف جديد', amountLabel: 'المبلغ', categoryLabel: 'الفئة',
+        dateLabel: 'التاريخ', noteLabel: 'ملاحظة (اختياري)', addExpBtn: '+ تسجيل المصروف',
+        txHistoryTitle: 'سجل المصروفات', exportBtn: 'تصدير Excel / CSV',
+        totalSavedBanner: 'إجمالي المبلغ اللي حوشته لكل الأهداف', totalRemainingBanner: 'المتبقي لتحقيق كل الأهداف',
+        addGoalTitle: 'إضافة حاجة عايز تشتريها', goalNameLabel: 'اسم الحاجة',
+        goalTargetLabel: 'السعر المستهدف', goalInitialLabel: 'مبلغ محوّش حالياً (اختياري)',
+        goalPriorityLabel: 'الأولوية', prioHigh: 'عالية', prioMed: 'متوسطة', prioLow: 'عادية',
+        addGoalBtn: '+ إضافة للقائمة', goalsListTitle: 'أهداف الشراء والادخار',
+        editNameModalTitle: 'تعديل اسم المستخدم', enterNameLabel: 'اكتب اسمك',
+        cancelBtn: 'إلغاء', saveBtn: 'حفظ', installModalTitle: 'تثبيت Money Track على موبايلك',
+        okBtn: 'فهمت', currency: 'ج.م', spentOf: 'مصروف', fromLimit: 'من أصل',
+        overLimit: 'تجاوزت الحد!', withinLimit: 'في الأمان', allocatedInfo: 'الموزع على الفئات:',
+        unallocatedInfo: 'المتبقي بدون توزيع:', periodPrefix: 'إجمالي المصروفات',
+        noExpenses: 'لا توجد مصروفات مسجلة في هذه الفترة.', noGoals: 'لا توجد أهداف شراء مسجلة بعد.',
+        savedLabel: 'محوّش:', remainingLabel: 'متبقي:', addSavingsPrompt: 'أدخل المبلغ الذي تريد إضافته للتحويش:',
+        purchasedBtn: 'تم الشراء ✓', addSaveBtn: '+ تحويش', deleteConfirm: 'هل أنت متأكد من الحذف؟',
+        resetConfirm: 'سيتم مسح جميع البيانات للبدء من الصفر. هل أنت متأكد؟'
       },
       en: {
-        welcome: 'Welcome,',
-        installTop: 'Install',
-        monthlyBudgetLabel: 'Monthly Budget',
-        monthlySpentLabel: 'Monthly Spent',
-        totalSavedLabel: 'Total Saved',
-        nav1Title: 'Organize Expenses',
-        nav1Desc: 'Set your monthly budget and allocate limits per category',
-        nav2Title: 'Monthly Spending',
-        nav2Desc: 'Log expenses and filter by 1, 2, 3 weeks or full month',
-        nav3Title: 'Wishlist & Savings',
-        nav3Desc: 'Track items you want to buy and how much you saved',
-        installAppBtn: '📲 Install App on Phone',
-        resetBtn: 'Reset Data & Start Fresh',
-        backHome: '← Home',
-        setBudgetTitle: 'Total Monthly Budget',
-        budgetInputLabel: 'Available Monthly Amount',
-        saveBudgetBtn: 'Save Budget',
-        addCategoryTitle: 'Add New Expense Category',
-        catNameLabel: 'Category Name (e.g., Food, Transport)',
-        catLimitLabel: 'Allocated Limit',
-        addCatBtn: '+ Add Category',
+        welcome: 'Welcome,', installTop: 'Install', monthlyBudgetLabel: 'Monthly Budget',
+        monthlySpentLabel: 'Monthly Spent', totalSavedLabel: 'Total Saved',
+        nav1Title: 'Organize Expenses', nav1Desc: 'Set your monthly budget and allocate limits per category',
+        nav2Title: 'Monthly Spending', nav2Desc: 'Log expenses and filter by 1, 2, 3 weeks or full month',
+        nav3Title: 'Wishlist & Savings', nav3Desc: 'Track items you want to buy and how much you saved',
+        installAppBtn: '📲 Install App on Phone', resetBtn: 'Reset Data & Start Fresh',
+        backHome: '← Home', setBudgetTitle: 'Total Monthly Budget',
+        budgetInputLabel: 'Available Monthly Amount', saveBudgetBtn: 'Save Budget',
+        addCategoryTitle: 'Add New Expense Category', catNameLabel: 'Category Name (e.g., Food, Transport)',
+        catLimitLabel: 'Allocated Limit', addCatBtn: '+ Add Category',
         categoriesListTitle: 'Category Budgets (Current Month)',
-        filter7: 'Last Week',
-        filter14: 'Last 2 Weeks',
-        filter21: 'Last 3 Weeks',
-        filter30: 'Full Month',
-        logExpenseTitle: 'Log New Expense',
-        amountLabel: 'Amount',
-        categoryLabel: 'Category',
-        dateLabel: 'Date',
-        noteLabel: 'Note (Optional)',
-        addExpBtn: '+ Add Expense',
-        txHistoryTitle: 'Expense History',
-        exportBtn: 'Export Excel / CSV',
-        totalSavedBanner: 'Total Saved Across All Goals',
-        totalRemainingBanner: 'Remaining to Reach All Goals',
-        addGoalTitle: 'Add Item You Want to Buy',
-        goalNameLabel: 'Item Name',
-        goalTargetLabel: 'Target Price',
-        goalInitialLabel: 'Already Saved (Optional)',
-        goalPriorityLabel: 'Priority',
-        prioHigh: 'High',
-        prioMed: 'Medium',
-        prioLow: 'Low',
-        addGoalBtn: '+ Add to Wishlist',
-        goalsListTitle: 'Purchase & Savings Goals',
-        editNameModalTitle: 'Edit User Name',
-        enterNameLabel: 'Enter your name',
-        cancelBtn: 'Cancel',
-        saveBtn: 'Save',
-        installModalTitle: 'Install Money Track on Mobile',
-        okBtn: 'Got it',
-        currency: 'EGP',
-        spentOf: 'Spent',
-        fromLimit: 'of',
-        overLimit: 'Over Limit!',
-        withinLimit: 'On Track',
-        allocatedInfo: 'Allocated to categories:',
-        unallocatedInfo: 'Unallocated remaining:',
-        periodPrefix: 'Total Spent',
-        noExpenses: 'No expenses recorded in this period.',
-        noGoals: 'No purchase goals added yet.',
-        savedLabel: 'Saved:',
-        remainingLabel: 'Remaining:',
-        addSavingsPrompt: 'Enter amount to add to savings:',
-        purchasedBtn: 'Purchased ✓',
-        addSaveBtn: '+ Save',
-        deleteConfirm: 'Are you sure you want to delete this?',
-        resetConfirm: 'All sample and current data will be cleared so you can start fresh. Continue?'
+        filter7: 'Last Week', filter14: 'Last 2 Weeks', filter21: 'Last 3 Weeks', filter30: 'Full Month',
+        logExpenseTitle: 'Log New Expense', amountLabel: 'Amount', categoryLabel: 'Category',
+        dateLabel: 'Date', noteLabel: 'Note (Optional)', addExpBtn: '+ Add Expense',
+        txHistoryTitle: 'Expense History', exportBtn: 'Export Excel / CSV',
+        totalSavedBanner: 'Total Saved Across All Goals', totalRemainingBanner: 'Remaining to Reach All Goals',
+        addGoalTitle: 'Add Item You Want to Buy', goalNameLabel: 'Item Name',
+        goalTargetLabel: 'Target Price', goalInitialLabel: 'Already Saved (Optional)',
+        goalPriorityLabel: 'Priority', prioHigh: 'High', prioMed: 'Medium', prioLow: 'Low',
+        addGoalBtn: '+ Add to Wishlist', goalsListTitle: 'Purchase & Savings Goals',
+        editNameModalTitle: 'Edit User Name', enterNameLabel: 'Enter your name',
+        cancelBtn: 'Cancel', saveBtn: 'Save', installModalTitle: 'Install Money Track on Mobile',
+        okBtn: 'Got it', currency: 'EGP', spentOf: 'Spent', fromLimit: 'of',
+        overLimit: 'Over Limit!', withinLimit: 'On Track', allocatedInfo: 'Allocated to categories:',
+        unallocatedInfo: 'Unallocated remaining:', periodPrefix: 'Total Spent',
+        noExpenses: 'No expenses recorded in this period.', noGoals: 'No purchase goals added yet.',
+        savedLabel: 'Saved:', remainingLabel: 'Remaining:', addSavingsPrompt: 'Enter amount to add to savings:',
+        purchasedBtn: 'Purchased ✓', addSaveBtn: '+ Save', deleteConfirm: 'Are you sure you want to delete this?',
+        resetConfirm: 'All data will be cleared so you can start fresh. Continue?'
       }
     };
 
-    function t(key) {
-      return i18n[state.lang][key] || key;
-    }
+    function t(key) { return i18n[state.lang][key] || key; }
 
     function toLocalizedDigits(str) {
       const s = String(str);
@@ -1166,7 +655,6 @@
       return state.lang === 'ar' ? (cat.nameAr || cat.nameEn) : (cat.nameEn || cat.nameAr);
     }
 
-    // --- Navigation & Theme & Language ---
     function navigate(view) {
       ['home', 'organize', 'spending', 'wishlist'].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
@@ -1193,16 +681,9 @@
       document.documentElement.dir = isAr ? 'rtl' : 'ltr';
       document.getElementById('lang-btn').textContent = isAr ? 'EN' : 'عربي';
       document.getElementById('install-top-text').textContent = t('installTop');
-
       const arrow = isAr ? '←' : '→';
-      ['arrow-1', 'arrow-2', 'arrow-3'].forEach((id) => {
-        document.getElementById(id).textContent = arrow;
-      });
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        el.textContent = t(key);
-      });
+      ['arrow-1', 'arrow-2', 'arrow-3'].forEach((id) => { document.getElementById(id).textContent = arrow; });
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
     }
 
     function toggleLang() {
@@ -1212,7 +693,6 @@
       renderAll();
     }
 
-    // --- User Name Modal ---
     function openNameModal() {
       document.getElementById('user-name-input').value = state.userName;
       document.getElementById('name-modal').classList.add('open');
@@ -1232,14 +712,12 @@
       closeNameModal();
     }
 
-    // --- Helpers for Date Filtering ---
     function getFilteredExpenses(days) {
       const now = new Date();
       now.setHours(23, 59, 59, 999);
       const cutoff = new Date(now);
       cutoff.setDate(now.getDate() - (days - 1));
       cutoff.setHours(0, 0, 0, 0);
-
       return state.expenses
         .filter((e) => {
           const d = new Date(e.date + 'T12:00:00');
@@ -1248,7 +726,6 @@
         .sort((a, b) => b.date.localeCompare(a.date));
     }
 
-    // --- Section 1 Actions ---
     function saveMonthlyBudget() {
       const val = parseFloat(document.getElementById('monthly-budget-input').value);
       if (!isNaN(val) && val >= 0) {
@@ -1262,13 +739,7 @@
       const name = document.getElementById('new-cat-name').value.trim();
       const limit = parseFloat(document.getElementById('new-cat-limit').value);
       if (!name || isNaN(limit) || limit < 0) return;
-
-      state.categories.push({
-        id: 'c_' + Date.now(),
-        nameAr: name,
-        nameEn: name,
-        limit
-      });
+      state.categories.push({ id: 'c_' + Date.now(), nameAr: name, nameEn: name, limit: limit });
       document.getElementById('new-cat-name').value = '';
       document.getElementById('new-cat-limit').value = '';
       saveState();
@@ -1282,7 +753,6 @@
       renderAll();
     }
 
-    // --- Section 2 Actions ---
     function setFilterDays(days) {
       state.filterDays = days;
       saveState();
@@ -1297,17 +767,8 @@
       const categoryId = document.getElementById('exp-category').value;
       const date = document.getElementById('exp-date').value || todayStr();
       const note = document.getElementById('exp-note').value.trim();
-
       if (isNaN(amount) || amount <= 0) return;
-
-      state.expenses.unshift({
-        id: 'e_' + Date.now(),
-        amount,
-        categoryId,
-        date,
-        note
-      });
-
+      state.expenses.unshift({ id: 'e_' + Date.now(), amount: amount, categoryId: categoryId, date: date, note: note });
       document.getElementById('exp-amount').value = '';
       document.getElementById('exp-note').value = '';
       saveState();
@@ -1326,34 +787,23 @@
       const rows = [['Date', 'Category', 'Amount (EGP)', 'Note']];
       filtered.forEach((e) => {
         const cat = state.categories.find((c) => c.id === e.categoryId);
-        rows.push([e.date, getCatName(cat), e.amount, `"${(e.note || '').replace(/"/g, '""')}"`]);
+        rows.push([e.date, getCatName(cat), e.amount, '"' + (e.note || '').replace(/"/g, '""') + '"']);
       });
-      const csvContent = '﻿' + rows.map((r) => r.join(',')).join('
-');
+      const csvContent = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = `MoneyTrack_${state.filterDays}days_${todayStr()}.csv`;
+      link.download = 'MoneyTrack_' + state.filterDays + 'days_' + todayStr() + '.csv';
       link.click();
     }
 
-    // --- Section 3 Actions ---
     function addGoal() {
       const name = document.getElementById('goal-name').value.trim();
       const target = parseFloat(document.getElementById('goal-target').value);
       const saved = parseFloat(document.getElementById('goal-saved').value) || 0;
       const priority = document.getElementById('goal-priority').value;
-
       if (!name || isNaN(target) || target <= 0) return;
-
-      state.goals.push({
-        id: 'g_' + Date.now(),
-        name,
-        target,
-        saved: Math.max(0, saved),
-        priority
-      });
-
+      state.goals.push({ id: 'g_' + Date.now(), name: name, target: target, saved: Math.max(0, saved), priority: priority });
       document.getElementById('goal-name').value = '';
       document.getElementById('goal-target').value = '';
       document.getElementById('goal-saved').value = '0';
@@ -1381,13 +831,7 @@
         : `Log "${goal.name}" as an expense of ${goal.target} EGP?`;
       if (confirm(logMsg)) {
         const defaultCat = state.categories[state.categories.length - 1]?.id || 'c1';
-        state.expenses.unshift({
-          id: 'e_' + Date.now(),
-          amount: goal.target,
-          categoryId: defaultCat,
-          date: todayStr(),
-          note: goal.name
-        });
+        state.expenses.unshift({ id: 'e_' + Date.now(), amount: goal.target, categoryId: defaultCat, date: todayStr(), note: goal.name });
       }
       state.goals = state.goals.filter((g) => g.id !== id);
       saveState();
@@ -1410,13 +854,11 @@
       renderAll();
     }
 
-    // --- Rendering ---
     function renderHome() {
       document.getElementById('welcome-text').textContent = `${t('welcome')} ${state.userName}`;
       const monthExpenses = getFilteredExpenses(30);
       const totalSpent = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
       const totalSaved = state.goals.reduce((sum, g) => sum + g.saved, 0);
-
       document.getElementById('home-budget').textContent = formatMoney(state.monthlyBudget);
       document.getElementById('home-spent').textContent = formatMoney(totalSpent);
       document.getElementById('home-saved').textContent = formatMoney(totalSaved);
@@ -1434,9 +876,7 @@
       listEl.innerHTML = '';
 
       state.categories.forEach((cat) => {
-        const spent = monthExpenses
-          .filter((e) => e.categoryId === cat.id)
-          .reduce((s, e) => s + e.amount, 0);
+        const spent = monthExpenses.filter((e) => e.categoryId === cat.id).reduce((s, e) => s + e.amount, 0);
         const pct = cat.limit > 0 ? Math.min(100, Math.round((spent / cat.limit) * 100)) : (spent > 0 ? 100 : 0);
         const isOver = spent > cat.limit;
         const isWarn = !isOver && pct >= 80;
@@ -1466,20 +906,14 @@
     }
 
     function renderSpending() {
-      // Populate category dropdown
       const select = document.getElementById('exp-category');
       const prevVal = select.value;
-      select.innerHTML = state.categories
-        .map((c) => `<option value="${c.id}">${getCatName(c)}</option>`)
-        .join('');
-      if (prevVal && state.categories.some((c) => c.id === prevVal)) {
-        select.value = prevVal;
-      }
+      select.innerHTML = state.categories.map((c) => `<option value="${c.id}">${getCatName(c)}</option>`).join('');
+      if (prevVal && state.categories.some((c) => c.id === prevVal)) select.value = prevVal;
 
       const dateInput = document.getElementById('exp-date');
       if (!dateInput.value) dateInput.value = todayStr();
 
-      // Update filter pills
       document.querySelectorAll('.pill').forEach((btn) => {
         btn.classList.toggle('active', Number(btn.dataset.days) === state.filterDays);
       });
@@ -1491,7 +925,6 @@
       const total = filtered.reduce((s, e) => s + e.amount, 0);
       document.getElementById('filtered-total-badge').textContent = formatMoney(total);
 
-      // Breakdown by category
       const breakdownEl = document.getElementById('category-breakdown');
       breakdownEl.innerHTML = '';
       if (total > 0) {
@@ -1514,7 +947,6 @@
         });
       }
 
-      // Transaction list
       const listEl = document.getElementById('expenses-list');
       listEl.innerHTML = '';
       if (filtered.length === 0) {
@@ -1543,24 +975,20 @@
     function renderWishlist() {
       const totalSaved = state.goals.reduce((s, g) => s + g.saved, 0);
       const totalRemaining = state.goals.reduce((s, g) => s + Math.max(0, g.target - g.saved), 0);
-
       document.getElementById('wishlist-total-saved').textContent = formatMoney(totalSaved);
       document.getElementById('wishlist-total-remaining').textContent = formatMoney(totalRemaining);
 
       const listEl = document.getElementById('goals-list');
       listEl.innerHTML = '';
-
       if (state.goals.length === 0) {
         listEl.innerHTML = `<p style="color:var(--text-muted); font-size:14px; text-align:center; padding:12px;">${t('noGoals')}</p>`;
         return;
       }
 
       const prioMap = { high: t('prioHigh'), medium: t('prioMed'), low: t('prioLow') };
-
       state.goals.forEach((g) => {
         const pct = Math.min(100, Math.round((g.saved / g.target) * 100));
         const rem = Math.max(0, g.target - g.saved);
-
         const div = document.createElement('div');
         div.className = 'item-box';
         div.innerHTML = `
@@ -1595,13 +1023,13 @@
       renderWishlist();
     }
 
-    // Init
     applyTheme();
     applyLang();
     renderAll();
-</script>
-  <script>
-    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
