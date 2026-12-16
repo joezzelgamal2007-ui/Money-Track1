@@ -29,6 +29,8 @@
       --accent-soft: #e0f2fe;
       --warning: #d97706;
       --warning-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
       --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
@@ -49,6 +51,8 @@
       --accent-soft: rgba(56, 189, 248, 0.16);
       --warning: #fbbf24;
       --warning-soft: rgba(251, 191, 36, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.16);
       --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
@@ -123,6 +127,7 @@
     .nav-icon.c1 { background: var(--accent-soft); color: var(--accent); }
     .nav-icon.c2 { background: var(--warning-soft); color: var(--warning); }
     .nav-icon.c3 { background: var(--primary-soft); color: var(--primary); }
+    .nav-icon.c4 { background: var(--purple-soft); color: var(--purple); }
     .nav-card-title { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
     .nav-card-desc { font-size: 13px; color: var(--text-muted); }
     .nav-arrow { font-size: 20px; color: var(--text-muted); font-weight: 700; }
@@ -138,7 +143,7 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
     }
-    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
@@ -156,6 +161,7 @@
       font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
+    .btn-purple { background: var(--purple); color: #fff; }
     .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
@@ -172,6 +178,7 @@
     .badge-ok { background: var(--primary-soft); color: var(--primary); }
     .badge-warn { background: var(--warning-soft); color: var(--warning); }
     .badge-over { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
 
     .filter-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .pill {
@@ -225,6 +232,7 @@
       </div>
     </header>
 
+    <!-- الصفحة الرئيسية -->
     <main id="view-home">
       <section class="welcome-card">
         <div class="welcome-row">
@@ -232,6 +240,7 @@
             <span id="welcome-text">أهلاً يا يوسف</span>
             <button class="edit-name-btn" onclick="openNameModal()">✏️</button>
           </div>
+          <span style="font-size: 11px; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 99px;" id="save-status-badge">💾 محفوظ</span>
         </div>
         <div class="summary-grid">
           <div class="summary-box">
@@ -266,7 +275,7 @@
             <div class="nav-icon c2">💸</div>
             <div>
               <div class="nav-card-title" data-i18n="nav2Title">اللي تم صرفه في الشهر</div>
-              <div class="nav-card-desc" data-i18n="nav2Desc">سجّل مصاريفك وفلترها بالأسبوع أو أسبوعين أو 3 أو شهر</div>
+              <div class="nav-card-desc" data-i18n="nav2Desc">سجّل مصاريفك وفلترها بالأسبوع أو أسبوعين أو ٣ أو شهر</div>
             </div>
           </div>
           <div class="nav-arrow" id="arrow-2">←</div>
@@ -282,14 +291,30 @@
           </div>
           <div class="nav-arrow" id="arrow-3">←</div>
         </button>
+
+        <!-- المدخل الرابع الجديد -->
+        <button class="nav-card" onclick="navigate('customPeriod')">
+          <div class="nav-card-left">
+            <div class="nav-icon c4">🗓️</div>
+            <div>
+              <div class="nav-card-title" data-i18n="nav4Title">سجل مشتريات فترة محددة</div>
+              <div class="nav-card-desc" data-i18n="nav4Desc">حدد أي مدة وسجّل كل حاجة اشتريتها بالكلمة واليوم والمبلغ</div>
+            </div>
+          </div>
+          <div class="nav-arrow" id="arrow-4">←</div>
+        </button>
       </section>
 
       <div class="footer-tools">
         <button class="btn btn-secondary btn-sm" onclick="handleInstallClick()" data-i18n="installAppBtn">📲 تثبيت التطبيق على الموبايل</button>
-        <button class="btn btn-danger btn-sm" onclick="resetAllData()" data-i18n="resetBtn">تصفير البيانات والبدء من جديد</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportBackupJSON()" data-i18n="backupBtn">💾 حفظ نسخة احتياطية</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('restore-file').click()" data-i18n="restoreBtn">📂 استرجاع نسخة</button>
+        <input type="file" id="restore-file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+        <button class="btn btn-danger btn-sm" onclick="resetAllData()" data-i18n="resetBtn">تصفير البيانات</button>
       </div>
     </main>
 
+    <!-- 1. تنظيم المصاريف -->
     <main id="view-organize" class="hidden">
       <div class="section-header">
         <h2 class="section-title" data-i18n="nav1Title">تنظيم المصاريف</h2>
@@ -333,6 +358,7 @@
       </div>
     </main>
 
+    <!-- 2. اللي تم صرفه في الشهر -->
     <main id="view-spending" class="hidden">
       <div class="section-header">
         <h2 class="section-title" data-i18n="nav2Title">اللي تم صرفه في الشهر</h2>
@@ -388,6 +414,7 @@
       </div>
     </main>
 
+    <!-- 3. قائمة المشتريات والادخار -->
     <main id="view-wishlist" class="hidden">
       <div class="section-header">
         <h2 class="section-title" data-i18n="nav3Title">قائمة المشتريات والادخار</h2>
@@ -441,14 +468,77 @@
         <div id="goals-list"></div>
       </div>
     </main>
+
+    <!-- 4. المدخل الرابع الجديد: سجل مشتريات فترة محددة بالكلمة واليوم -->
+    <main id="view-customPeriod" class="hidden">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="nav4Title">سجل مشتريات فترة محددة</h2>
+        <button class="back-btn" onclick="navigate('home')" data-i18n="backHome">الرئيسية</button>
+      </div>
+
+      <!-- تحديد المدة الزمنية -->
+      <div class="card" style="border-color: var(--purple);">
+        <div class="card-title">
+          <span data-i18n="selectPeriodTitle">تحديد المدة الزمنية</span>
+          <span id="custom-period-total" class="badge badge-purple" style="font-size: 15px;">٠ ج.م</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label data-i18n="fromDateLabel">من يوم</label>
+            <input type="date" id="period-start-date" onchange="updatePeriodRange()" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="toDateLabel">إلى يوم</label>
+            <input type="date" id="period-end-date" onchange="updatePeriodRange()" />
+          </div>
+        </div>
+        <div style="margin-top: 10px; font-size: 13px; color: var(--text-muted);" id="period-days-count"></div>
+      </div>
+
+      <!-- تسجيل الحاجة اللي اشتريتها بالكلمة والمبلغ واليوم -->
+      <div class="card">
+        <div class="card-title" data-i18n="logItemTitle">سجّل حاجة اشتريتها</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label data-i18n="itemDescLabel">اسم الحاجة اللي اشتريتها (مثلاً: كيلو مانجه، بنزين، عشاء)</label>
+            <input type="text" id="cp-item-name" placeholder="كيلو مانجه" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="amountLabel">المبلغ</label>
+            <input type="number" id="cp-item-amount" min="0.5" step="any" placeholder="100" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="dayDateLabel">اليوم والتاريخ</label>
+            <input type="date" id="cp-item-date" />
+          </div>
+          <div class="form-group full">
+            <button class="btn btn-purple" onclick="addCustomPurchase()" data-i18n="addPurchaseBtn">+ حفظ في سجل الفترة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- عرض المشتريات المحفوظة في المدة المحددة -->
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="periodItemsListTitle">المشتريات المسجلة في هذه الفترة</span>
+          <button class="btn btn-secondary btn-sm" onclick="exportCustomPeriodCSV()" data-i18n="exportBtn">تصدير Excel / CSV</button>
+        </div>
+        <div id="custom-purchases-list"></div>
+      </div>
+    </main>
   </div>
 
+  <!-- نافذة تعديل الاسم بالعربي والإنجليزي -->
   <div class="modal-backdrop" id="name-modal">
     <div class="modal">
       <h3 style="margin-bottom: 12px;" data-i18n="editNameModalTitle">تعديل اسم المستخدم</h3>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label data-i18n="enterNameArLabel">الاسم بالعربية</label>
+        <input type="text" id="user-name-ar-input" placeholder="يوسف" />
+      </div>
       <div class="form-group" style="margin-bottom: 14px;">
-        <label data-i18n="enterNameLabel">اكتب اسمك</label>
-        <input type="text" id="user-name-input" />
+        <label data-i18n="enterNameEnLabel">الاسم بالإنجليزية (Name in English)</label>
+        <input type="text" id="user-name-en-input" placeholder="Youssef" dir="ltr" />
       </div>
       <div style="display: flex; gap: 8px; justify-content: flex-end;">
         <button class="btn btn-secondary" onclick="closeNameModal()" data-i18n="cancelBtn">إلغاء</button>
@@ -457,6 +547,7 @@
     </div>
   </div>
 
+  <!-- نافذة التثبيت -->
   <div class="modal-backdrop" id="install-modal">
     <div class="modal">
       <h3 style="margin-bottom: 10px;" data-i18n="installModalTitle">تثبيت Money Track على موبايلك</h3>
@@ -468,6 +559,7 @@
   </div>
 
   <script>
+    // أيقونة التطبيق
     (function setupIcon() {
       try {
         const canvas = document.createElement('canvas');
@@ -526,15 +618,33 @@
       document.getElementById('install-modal').classList.remove('open');
     }
 
-    const STORAGE_KEY = 'money_track_v1';
-    const todayStr = () => new Date().toISOString().split('T')[0];
+    const STORAGE_KEY = 'money_track_v2';
+    const LEGACY_KEY = 'money_track_v1';
+    const IDB_NAME = 'MoneyTrackDB';
+    const IDB_STORE = 'stateStore';
+
+    const todayStr = () => {
+      const d = new Date();
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - offset).toISOString().split('T')[0];
+    };
+
+    const daysAgoStr = (days) => {
+      const d = new Date();
+      d.setDate(d.getDate() - days);
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - offset).toISOString().split('T')[0];
+    };
 
     const defaultState = {
-      userName: 'يوسف',
+      userNameAr: 'يوسف',
+      userNameEn: 'Youssef',
       lang: 'ar',
       theme: 'light',
       monthlyBudget: 6000,
       filterDays: 30,
+      periodStart: daysAgoStr(7),
+      periodEnd: todayStr(),
       categories: [
         { id: 'c1', nameAr: 'أكل وشرب', nameEn: 'Food & Drinks', limit: 2500 },
         { id: 'c2', nameAr: 'مواصلات', nameEn: 'Transportation', limit: 1200 },
@@ -549,26 +659,112 @@
       goals: [
         { id: 'g1', name: 'سماعة لاسلكية', target: 1500, saved: 650, priority: 'high' },
         { id: 'g2', name: 'تطوير الرامات للابتوب', target: 1200, saved: 400, priority: 'medium' }
+      ],
+      customPurchases: [
+        { id: 'cp1', item: 'كيلو مانجه', amount: 100, date: todayStr() }
       ]
     };
 
-    let state = loadState();
+    // طلب التخزين الدائم من المتصفح لمنع مسح البيانات عند إغلاق التطبيق لفترات طويلة
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+
+    function saveToIndexedDB(dataObj) {
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = (e) => {
+          const db = e.target.result;
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(JSON.stringify(dataObj), 'appState');
+        };
+      } catch (e) {}
+    }
+
+    function loadFromIndexedDB(callback) {
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = (e) => {
+          const db = e.target.result;
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const getReq = tx.objectStore(IDB_STORE).get('appState');
+          getReq.onsuccess = () => {
+            if (getReq.result) {
+              try {
+                callback(JSON.parse(getReq.result));
+              } catch (err) {}
+            }
+          };
+        };
+      } catch (e) {}
+    }
+
+    function mergeWithDefaults(parsed) {
+      const merged = { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+      if (parsed.userName && !parsed.userNameAr) {
+        merged.userNameAr = parsed.userName;
+        merged.userNameEn = parsed.userName === 'يوسف' ? 'Youssef' : parsed.userName;
+      }
+      if (!Array.isArray(merged.customPurchases)) merged.customPurchases = [];
+      return merged;
+    }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
-        return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
+        return mergeWithDefaults(JSON.parse(raw));
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
       }
     }
 
+    let state = loadState();
+
+    // استرجاع احتياطي من IndexedDB إذا مسح المتصفح localStorage
+    if (!localStorage.getItem(STORAGE_KEY)) {
+      loadFromIndexedDB((idbState) => {
+        if (idbState) {
+          state = mergeWithDefaults(idbState);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          applyTheme();
+          applyLang();
+          renderAll();
+        }
+      });
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        saveToIndexedDB(state);
+        const badge = document.getElementById('save-status-badge');
+        if (badge) {
+          badge.textContent = state.lang === 'ar' ? '✓ تم الحفظ' : '✓ Saved';
+          setTimeout(() => {
+            badge.textContent = state.lang === 'ar' ? '💾 محفوظ' : '💾 Saved';
+          }, 1500);
+        }
       } catch (e) {}
     }
+
+    // حفظ تلقائي إضافي عند إغلاق الصفحة أو الانتقال لتطبيق آخر
+    window.addEventListener('beforeunload', saveState);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveState();
+    });
 
     const i18n = {
       ar: {
@@ -577,7 +773,9 @@
         nav1Title: 'تنظيم المصاريف', nav1Desc: 'حدد ميزانيتك الشهرية وقسّمها على فئات الصرف',
         nav2Title: 'اللي تم صرفه في الشهر', nav2Desc: 'سجّل مصاريفك وفلترها بالأسبوع أو أسبوعين أو ٣ أو شهر',
         nav3Title: 'قائمة المشتريات والادخار', nav3Desc: 'سجّل الحاجات اللي عايز تشتريها وتابع تحويشك ليها',
-        installAppBtn: '📲 تثبيت التطبيق على الموبايل', resetBtn: 'تصفير البيانات والبدء من جديد',
+        nav4Title: 'سجل مشتريات فترة محددة', nav4Desc: 'حدد أي مدة وسجّل كل حاجة اشتريتها بالكلمة واليوم والمبلغ',
+        installAppBtn: '📲 تثبيت التطبيق على الموبايل', backupBtn: '💾 حفظ نسخة احتياطية',
+        restoreBtn: '📂 استرجاع نسخة', resetBtn: 'تصفير البيانات',
         backHome: 'الرئيسية →', setBudgetTitle: 'الميزانية الشهرية الإجمالية',
         budgetInputLabel: 'المبلغ المتاح للشهر', saveBudgetBtn: 'حفظ الميزانية',
         addCategoryTitle: 'إضافة فئة مصاريف جديدة', catNameLabel: 'اسم الفئة (مثلاً: أكل، مواصلات)',
@@ -592,7 +790,13 @@
         goalTargetLabel: 'السعر المستهدف', goalInitialLabel: 'مبلغ محوّش حالياً (اختياري)',
         goalPriorityLabel: 'الأولوية', prioHigh: 'عالية', prioMed: 'متوسطة', prioLow: 'عادية',
         addGoalBtn: '+ إضافة للقائمة', goalsListTitle: 'أهداف الشراء والادخار',
-        editNameModalTitle: 'تعديل اسم المستخدم', enterNameLabel: 'اكتب اسمك',
+        selectPeriodTitle: 'تحديد المدة الزمنية', fromDateLabel: 'من يوم', toDateLabel: 'إلى يوم',
+        logItemTitle: 'سجّل حاجة اشتريتها', itemDescLabel: 'اسم الحاجة اللي اشتريتها (مثلاً: كيلو مانجه، بنزين، عشاء)',
+        dayDateLabel: 'اليوم والتاريخ', addPurchaseBtn: '+ حفظ في سجل الفترة',
+        periodItemsListTitle: 'المشتريات المسجلة في هذه الفترة',
+        noCustomPurchases: 'لا توجد مشتريات مسجلة في هذه المدة المحددة.',
+        editNameModalTitle: 'تعديل اسم المستخدم', enterNameArLabel: 'الاسم بالعربية',
+        enterNameEnLabel: 'الاسم بالإنجليزية (Name in English)',
         cancelBtn: 'إلغاء', saveBtn: 'حفظ', installModalTitle: 'تثبيت Money Track على موبايلك',
         okBtn: 'فهمت', currency: 'ج.م', spentOf: 'مصروف', fromLimit: 'من أصل',
         overLimit: 'تجاوزت الحد!', withinLimit: 'في الأمان', allocatedInfo: 'الموزع على الفئات:',
@@ -608,7 +812,9 @@
         nav1Title: 'Organize Expenses', nav1Desc: 'Set your monthly budget and allocate limits per category',
         nav2Title: 'Monthly Spending', nav2Desc: 'Log expenses and filter by 1, 2, 3 weeks or full month',
         nav3Title: 'Wishlist & Savings', nav3Desc: 'Track items you want to buy and how much you saved',
-        installAppBtn: '📲 Install App on Phone', resetBtn: 'Reset Data & Start Fresh',
+        nav4Title: 'Custom Period Purchases', nav4Desc: 'Pick any date range and log exact items bought by day & cost',
+        installAppBtn: '📲 Install App on Phone', backupBtn: '💾 Save Backup',
+        restoreBtn: '📂 Restore Backup', resetBtn: 'Reset Data',
         backHome: '← Home', setBudgetTitle: 'Total Monthly Budget',
         budgetInputLabel: 'Available Monthly Amount', saveBudgetBtn: 'Save Budget',
         addCategoryTitle: 'Add New Expense Category', catNameLabel: 'Category Name (e.g., Food, Transport)',
@@ -623,7 +829,13 @@
         goalTargetLabel: 'Target Price', goalInitialLabel: 'Already Saved (Optional)',
         goalPriorityLabel: 'Priority', prioHigh: 'High', prioMed: 'Medium', prioLow: 'Low',
         addGoalBtn: '+ Add to Wishlist', goalsListTitle: 'Purchase & Savings Goals',
-        editNameModalTitle: 'Edit User Name', enterNameLabel: 'Enter your name',
+        selectPeriodTitle: 'Select Date Range', fromDateLabel: 'From Date', toDateLabel: 'To Date',
+        logItemTitle: 'Log Purchased Item', itemDescLabel: 'What did you buy? (e.g., 1kg Mango, Gas, Dinner)',
+        dayDateLabel: 'Day & Date', addPurchaseBtn: '+ Save to Period Log',
+        periodItemsListTitle: 'Items Purchased in Selected Period',
+        noCustomPurchases: 'No purchases recorded in this date range.',
+        editNameModalTitle: 'Edit User Name', enterNameArLabel: 'Name in Arabic',
+        enterNameEnLabel: 'Name in English',
         cancelBtn: 'Cancel', saveBtn: 'Save', installModalTitle: 'Install Money Track on Mobile',
         okBtn: 'Got it', currency: 'EGP', spentOf: 'Spent', fromLimit: 'of',
         overLimit: 'Over Limit!', withinLimit: 'On Track', allocatedInfo: 'Allocated to categories:',
@@ -650,13 +862,21 @@
       return `${toLocalizedDigits(formatted)} ${t('currency')}`;
     }
 
+    function formatDayAndDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr + 'T12:00:00');
+      const locale = state.lang === 'ar' ? 'ar-EG' : 'en-US';
+      const dayName = d.toLocaleDateString(locale, { weekday: 'long' });
+      return `${dayName} (${toLocalizedDigits(dateStr)})`;
+    }
+
     function getCatName(cat) {
       if (!cat) return state.lang === 'ar' ? 'عام' : 'General';
       return state.lang === 'ar' ? (cat.nameAr || cat.nameEn) : (cat.nameEn || cat.nameAr);
     }
 
     function navigate(view) {
-      ['home', 'organize', 'spending', 'wishlist'].forEach((v) => {
+      ['home', 'organize', 'spending', 'wishlist', 'customPeriod'].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
       });
       renderAll();
@@ -681,8 +901,12 @@
       document.documentElement.dir = isAr ? 'rtl' : 'ltr';
       document.getElementById('lang-btn').textContent = isAr ? 'EN' : 'عربي';
       document.getElementById('install-top-text').textContent = t('installTop');
+      document.getElementById('save-status-badge').textContent = isAr ? '💾 محفوظ' : '💾 Saved';
       const arrow = isAr ? '←' : '→';
-      ['arrow-1', 'arrow-2', 'arrow-3'].forEach((id) => { document.getElementById(id).textContent = arrow; });
+      ['arrow-1', 'arrow-2', 'arrow-3', 'arrow-4'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = arrow;
+      });
       document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
     }
 
@@ -693,8 +917,10 @@
       renderAll();
     }
 
+    // تعديل الاسم بالعربي والإنجليزي
     function openNameModal() {
-      document.getElementById('user-name-input').value = state.userName;
+      document.getElementById('user-name-ar-input').value = state.userNameAr || '';
+      document.getElementById('user-name-en-input').value = state.userNameEn || '';
       document.getElementById('name-modal').classList.add('open');
     }
 
@@ -703,12 +929,12 @@
     }
 
     function saveUserName() {
-      const val = document.getElementById('user-name-input').value.trim();
-      if (val) {
-        state.userName = val;
-        saveState();
-        renderAll();
-      }
+      const valAr = document.getElementById('user-name-ar-input').value.trim();
+      const valEn = document.getElementById('user-name-en-input').value.trim();
+      if (valAr) state.userNameAr = valAr;
+      if (valEn) state.userNameEn = valEn;
+      saveState();
+      renderAll();
       closeNameModal();
     }
 
@@ -845,17 +1071,113 @@
       renderAll();
     }
 
+    // دوال المدخل الرابع: سجل مشتريات فترة محددة
+    function updatePeriodRange() {
+      const s = document.getElementById('period-start-date').value;
+      const e = document.getElementById('period-end-date').value;
+      if (s) state.periodStart = s;
+      if (e) state.periodEnd = e;
+      saveState();
+      renderCustomPeriod();
+    }
+
+    function addCustomPurchase() {
+      const item = document.getElementById('cp-item-name').value.trim();
+      const amount = parseFloat(document.getElementById('cp-item-amount').value);
+      const date = document.getElementById('cp-item-date').value || todayStr();
+      if (!item || isNaN(amount) || amount <= 0) return;
+
+      state.customPurchases.unshift({
+        id: 'cp_' + Date.now(),
+        item: item,
+        amount: amount,
+        date: date
+      });
+
+      // توسيع نطاق الفترة تلقائياً إذا كان تاريخ الشراء خارجها ليظهر فوراً للمستخدم
+      if (state.periodStart && date < state.periodStart) state.periodStart = date;
+      if (state.periodEnd && date > state.periodEnd) state.periodEnd = date;
+
+      document.getElementById('cp-item-name').value = '';
+      document.getElementById('cp-item-amount').value = '';
+      saveState();
+      renderCustomPeriod();
+    }
+
+    function deleteCustomPurchase(id) {
+      if (!confirm(t('deleteConfirm'))) return;
+      state.customPurchases = state.customPurchases.filter((p) => p.id !== id);
+      saveState();
+      renderCustomPeriod();
+    }
+
+    function getFilteredCustomPurchases() {
+      const start = state.periodStart || '1970-01-01';
+      const end = state.periodEnd || '2999-12-31';
+      return state.customPurchases
+        .filter((p) => p.date >= start && p.date <= end)
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function exportCustomPeriodCSV() {
+      const items = getFilteredCustomPurchases();
+      const rows = [['Date', 'Day', 'Item Purchased', 'Amount (EGP)']];
+      items.forEach((p) => {
+        const d = new Date(p.date + 'T12:00:00');
+        const dayName = d.toLocaleDateString('en-US', { weekday: 'long' });
+        rows.push([p.date, dayName, '"' + p.item.replace(/"/g, '""') + '"', p.amount]);
+      });
+      const csvContent = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `MoneyTrack_Period_${state.periodStart}_to_${state.periodEnd}.csv`;
+      link.click();
+    }
+
+    // نسخ احتياطي واسترجاع JSON
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `MoneyTrack_Backup_${todayStr()}.json`;
+      link.click();
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = mergeWithDefaults(parsed);
+          saveState();
+          applyTheme();
+          applyLang();
+          renderAll();
+          alert(state.lang === 'ar' ? 'تم استرجاع بياناتك بنجاح!' : 'Backup restored successfully!');
+        } catch (err) {
+          alert(state.lang === 'ar' ? 'ملف النسخة الاحتياطية غير صالح.' : 'Invalid backup file.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
     function resetAllData() {
       if (!confirm(t('resetConfirm'))) return;
       state.monthlyBudget = 0;
       state.expenses = [];
       state.goals = [];
+      state.customPurchases = [];
       saveState();
       renderAll();
     }
 
     function renderHome() {
-      document.getElementById('welcome-text').textContent = `${t('welcome')} ${state.userName}`;
+      const activeName = state.lang === 'ar' ? (state.userNameAr || 'يوسف') : (state.userNameEn || 'Youssef');
+      document.getElementById('welcome-text').textContent = `${t('welcome')} ${activeName}`;
       const monthExpenses = getFilteredExpenses(30);
       const totalSpent = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
       const totalSaved = state.goals.reduce((sum, g) => sum + g.saved, 0);
@@ -961,7 +1283,7 @@
         row.innerHTML = `
           <div class="tx-info">
             <div class="tx-cat">${getCatName(cat)} ${e.note ? `— <span style="font-weight:400;">${e.note}</span>` : ''}</div>
-            <div class="tx-meta">${toLocalizedDigits(e.date)}</div>
+            <div class="tx-meta">${formatDayAndDate(e.date)}</div>
           </div>
           <div class="tx-right">
             <div class="tx-amount">- ${formatMoney(e.amount)}</div>
@@ -1016,11 +1338,59 @@
       });
     }
 
+    function renderCustomPeriod() {
+      const startInput = document.getElementById('period-start-date');
+      const endInput = document.getElementById('period-end-date');
+      const itemDateInput = document.getElementById('cp-item-date');
+
+      if (!state.periodStart) state.periodStart = daysAgoStr(7);
+      if (!state.periodEnd) state.periodEnd = todayStr();
+
+      startInput.value = state.periodStart;
+      endInput.value = state.periodEnd;
+      if (!itemDateInput.value) itemDateInput.value = todayStr();
+
+      const items = getFilteredCustomPurchases();
+      const total = items.reduce((s, p) => s + p.amount, 0);
+      document.getElementById('custom-period-total').textContent = formatMoney(total);
+
+      const d1 = new Date(state.periodStart + 'T12:00:00');
+      const d2 = new Date(state.periodEnd + 'T12:00:00');
+      const diffDays = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1);
+      document.getElementById('period-days-count').textContent = state.lang === 'ar'
+        ? `المدة المحددة: ${toLocalizedDigits(diffDays)} يوم | عدد المشتريات: ${toLocalizedDigits(items.length)}`
+        : `Selected range: ${diffDays} day(s) | Items count: ${items.length}`;
+
+      const listEl = document.getElementById('custom-purchases-list');
+      listEl.innerHTML = '';
+      if (items.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--text-muted); font-size:14px; text-align:center; padding:12px;">${t('noCustomPurchases')}</p>`;
+        return;
+      }
+
+      items.forEach((p) => {
+        const row = document.createElement('div');
+        row.className = 'tx-row';
+        row.innerHTML = `
+          <div class="tx-info">
+            <div class="tx-cat">${p.item}</div>
+            <div class="tx-meta">📅 ${formatDayAndDate(p.date)}</div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amount" style="color: var(--purple);">${formatMoney(p.amount)}</div>
+            <button class="btn btn-danger btn-sm" onclick="deleteCustomPurchase('${p.id}')">✕</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
     function renderAll() {
       renderHome();
       renderOrganize();
       renderSpending();
       renderWishlist();
+      renderCustomPeriod();
     }
 
     applyTheme();
