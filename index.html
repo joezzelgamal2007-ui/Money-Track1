@@ -266,7 +266,7 @@
           <div class="nav-arrow" id="arrow-2">←</div>
         </button>
         <button class="nav-card" onclick="navigate('wishlist')">
-          <div class="nav-card-left"><div class="nav-icon c3">🎯</div><div><div class="nav-card-title" data-i18n="nav3Title">قائمة المشتريات والادخار</div><div class="nav-card-desc" data-i18n="nav3Desc">سجّل الحاجات اللي عايز تشتريها وتابع تحويشك ليها</div></div></div>
+          <div class="nav-card-left"><div class="nav-icon c3">🎯</div><div><div class="nav-card-title" data-i18n="nav3Title">التحويشة</div><div class="nav-card-desc" data-i18n="nav3Desc">حدد هدفك وتابع تحويشك ليه خطوة بخطوة</div></div></div>
           <div class="nav-arrow" id="arrow-3">←</div>
         </button>
         <button class="nav-card" onclick="navigate('customPeriod')">
@@ -350,7 +350,7 @@
     </main>
 
     <main id="view-wishlist" class="hidden">
-      <div class="section-header"><h2 class="section-title" data-i18n="nav3Title">قائمة المشتريات والادخار</h2><button class="back-btn" onclick="navigate('home')" data-i18n="backHome">الرئيسية</button></div>
+      <div class="section-header"><h2 class="section-title" data-i18n="nav3Title">التحويشة</h2><button class="back-btn" onclick="navigate('home')" data-i18n="backHome">الرئيسية</button></div>
       <div class="card" style="background:var(--primary-soft);border-color:var(--primary);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div><div style="font-size:13px;font-weight:700;color:var(--primary);" data-i18n="totalSavedBanner">إجمالي المبلغ المحوّش</div><div style="font-size:24px;font-weight:800;" id="wishlist-total-saved">٠ ج.م</div></div>
@@ -358,16 +358,15 @@
         </div>
       </div>
       <div class="card">
-        <div class="card-title" data-i18n="addGoalTitle">إضافة حاجة عايز تشتريها</div>
+        <div class="card-title" data-i18n="addGoalTitle">إضافة هدف للتحويش</div>
         <div class="form-grid">
-          <div class="form-group"><label data-i18n="goalNameLabel">اسم الحاجة</label><input type="text" id="goal-name" /></div>
-          <div class="form-group"><label data-i18n="goalTargetLabel">السعر المستهدف</label><input type="text" inputmode="decimal" class="num-only" id="goal-target" /></div>
-          <div class="form-group"><label data-i18n="goalInitialLabel">مبلغ محوّش حالياً</label><input type="text" inputmode="decimal" class="num-only" id="goal-saved" value="0" /></div>
-          <div class="form-group"><label data-i18n="goalPriorityLabel">الأولوية</label><select id="goal-priority"><option value="high" data-i18n="prioHigh">عالية</option><option value="medium" selected data-i18n="prioMed">متوسطة</option><option value="low" data-i18n="prioLow">عادية</option></select></div>
-          <div class="form-group full"><button class="btn" onclick="addGoal()" data-i18n="addGoalBtn">+ إضافة للقائمة</button></div>
+          <div class="form-group"><label data-i18n="goalTargetLabel">الهدف</label><input type="text" inputmode="decimal" class="num-only" id="goal-target" /></div>
+          <div class="form-group"><label data-i18n="goalInitialLabel">تحويشة النهارده</label><input type="text" inputmode="decimal" class="num-only" id="goal-saved" value="0" /></div>
+          <div class="form-group full"><label data-i18n="goalPriorityLabel">الأولوية</label><select id="goal-priority"><option value="high" data-i18n="prioHigh">عالية</option><option value="medium" selected data-i18n="prioMed">متوسطة</option><option value="low" data-i18n="prioLow">عادية</option></select></div>
+          <div class="form-group full"><button class="btn" onclick="addGoal()" data-i18n="addGoalBtn">+ إضافة للتحويشة</button></div>
         </div>
       </div>
-      <div class="card"><div class="card-title" data-i18n="goalsListTitle">أهداف الشراء والادخار</div><div id="goals-list"></div></div>
+      <div class="card"><div class="card-title" data-i18n="goalsListTitle">أهداف التحويشة</div><div id="goals-list"></div></div>
     </main>
 
     <main id="view-customPeriod" class="hidden">
@@ -804,7 +803,7 @@
         totalSavedLabel: 'إجمالي الادخار',
         nav1Title: 'تنظيم المصاريف', nav1Desc: 'حدد ميزانيتك (يومية أو أسبوعية أو شهرية) وقسّمها',
         nav2Title: 'اللي تم صرفه', nav2Desc: 'سجّل مصاريفك وفلترها باليوم أو الأسبوع أو الشهر',
-        nav3Title: 'قائمة المشتريات والادخار', nav3Desc: 'سجّل الحاجات اللي عايز تشتريها وتابع تحويشك ليها',
+        nav3Title: 'التحويشة', nav3Desc: 'حدد هدفك وتابع تحويشك ليه خطوة بخطوة',
         nav4Title: 'سجل مشتريات فترة محددة', nav4Desc: 'حدد اليوم وسجّل كل حاجة اشتريتها بالكلمة والمبلغ',
         autoBackupsBtn: '🕒 النسخ التلقائي (00:00)', autoBackupModalTitle: 'النسخ الاحتياطية التلقائية', takeSnapshotNowBtn: '📸 أخذ نسخة الآن',
         backupBtn: '💾 تصدير ملف نسخة', restoreBtn: '📂 استرجاع ملف', resetBtn: 'تصفير البيانات', backHome: 'الرئيسية →',
@@ -814,8 +813,8 @@
         categoriesListTitle: 'متابعة ميزانية الفئات', filter1: 'اليوم', filter7: 'آخر أسبوع', filter30: 'شهر كامل',
         logExpenseTitle: 'تسجيل مصروف جديد', amountLabel: 'المبلغ', categoryLabel: 'الفئة', dateLabel: 'التاريخ', addExpBtn: '+ تسجيل المصروف',
         txHistoryTitle: 'سجل المصروفات', exportBtn: 'تصدير Excel / CSV', totalSavedBanner: 'إجمالي المبلغ المحوّش', totalRemainingBanner: 'المتبقي للأهداف',
-        addGoalTitle: 'إضافة حاجة عايز تشتريها', goalNameLabel: 'اسم الحاجة', goalTargetLabel: 'السعر المستهدف', goalInitialLabel: 'مبلغ محوّش حالياً',
-        goalPriorityLabel: 'الأولوية', prioHigh: 'عالية', prioMed: 'متوسطة', prioLow: 'عادية', addGoalBtn: '+ إضافة للقائمة', goalsListTitle: 'أهداف الشراء والادخار',
+        addGoalTitle: 'إضافة هدف للتحويش', goalTargetLabel: 'الهدف', goalInitialLabel: 'تحويشة النهارده',
+        goalPriorityLabel: 'الأولوية', prioHigh: 'عالية', prioMed: 'متوسطة', prioLow: 'عادية', addGoalBtn: '+ إضافة للتحويشة', goalsListTitle: 'أهداف التحويشة',
         selectDayTitle: 'حدد اليوم', selectDayLabel: 'حدد اليوم', logItemTitle: 'سجّل حاجة اشتريتها',
         itemDescLabel: 'اسم حاجة اشتريتها', enterItemPlaceholder: 'دخل الحاجة', enterPricePlaceholder: 'دخل السعر',
         dayDateLabel: 'اليوم والتاريخ', addPurchaseBtn: '+ حفظ في السجل',
@@ -824,7 +823,7 @@
         cancelBtn: 'إلغاء', saveBtn: 'حفظ', installModalTitle: 'تثبيت التطبيق', okBtn: 'فهمت', currency: 'ج.م',
         spentOf: 'مصروف', fromLimit: 'من أصل', overLimit: 'تجاوزت الحد!', withinLimit: 'في الأمان',
         allocatedInfo: 'الموزع:', unallocatedInfo: 'المتبقي:', periodPrefix: 'إجمالي المصروفات',
-        noExpenses: 'لا توجد مصروفات في هذه الفترة.', noGoals: 'لا توجد أهداف بعد.', savedLabel: 'محوّش:', remainingLabel: 'متبقي:',
+        noExpenses: 'لا توجد مصروفات في هذه الفترة.', noGoals: 'لا توجد أهداف للتحويشة بعد.', savedLabel: 'محوّش:', remainingLabel: 'متبقي:',
         addSavingsPrompt: 'أدخل المبلغ المضاف للتحويش:', purchasedBtn: 'تم الشراء ✓', addSaveBtn: '+ تحويش',
         deleteConfirm: 'هل أنت متأكد من الحذف؟', deletedSuccess: 'تم الحذف بنجاح',
         resetConfirm: 'هل أنت متأكد من مسح جميع البيانات؟', resetSuccess: 'تم تصفير البيانات'
@@ -839,7 +838,7 @@
         totalSavedLabel: 'Total Saved',
         nav1Title: 'Organize Expenses', nav1Desc: 'Set daily, weekly, or monthly budget and limits',
         nav2Title: 'Expenses Log', nav2Desc: 'Log expenses and filter by day, week, or month',
-        nav3Title: 'Wishlist & Savings', nav3Desc: 'Track items you want to buy and your savings',
+        nav3Title: 'Savings', nav3Desc: 'Set your savings goal and track your daily progress',
         nav4Title: 'Daily Purchases Log', nav4Desc: 'Select a day and log exact items bought by name & price',
         autoBackupsBtn: '🕒 Auto-Backups (00:00)', autoBackupModalTitle: 'Automatic Daily Backups', takeSnapshotNowBtn: '📸 Backup Now',
         backupBtn: '💾 Export File', restoreBtn: '📂 Import File', resetBtn: 'Reset Data', backHome: '← Home',
@@ -849,8 +848,8 @@
         categoriesListTitle: 'Category Budgets', filter1: 'Today', filter7: 'Last Week', filter30: 'Full Month',
         logExpenseTitle: 'Log New Expense', amountLabel: 'Amount', categoryLabel: 'Category', dateLabel: 'Date', addExpBtn: '+ Add Expense',
         txHistoryTitle: 'Expense History', exportBtn: 'Export Excel / CSV', totalSavedBanner: 'Total Saved', totalRemainingBanner: 'Remaining to Goals',
-        addGoalTitle: 'Add Item to Buy', goalNameLabel: 'Item Name', goalTargetLabel: 'Target Price', goalInitialLabel: 'Already Saved',
-        goalPriorityLabel: 'Priority', prioHigh: 'High', prioMed: 'Medium', prioLow: 'Low', addGoalBtn: '+ Add to Wishlist', goalsListTitle: 'Purchase Goals',
+        addGoalTitle: 'Add Savings Goal', goalTargetLabel: 'Goal', goalInitialLabel: "Today's Savings",
+        goalPriorityLabel: 'Priority', prioHigh: 'High', prioMed: 'Medium', prioLow: 'Low', addGoalBtn: '+ Add to Savings', goalsListTitle: 'Savings Goals',
         selectDayTitle: 'Select Day', selectDayLabel: 'Select Day', logItemTitle: 'Log Purchased Item',
         itemDescLabel: 'Item Name', enterItemPlaceholder: 'Enter item', enterPricePlaceholder: 'Enter price',
         dayDateLabel: 'Day & Date', addPurchaseBtn: '+ Save to Log',
@@ -859,7 +858,7 @@
         cancelBtn: 'Cancel', saveBtn: 'Save', installModalTitle: 'Install App', okBtn: 'Got it', currency: 'EGP',
         spentOf: 'Spent', fromLimit: 'of', overLimit: 'Over Limit!', withinLimit: 'On Track',
         allocatedInfo: 'Allocated:', unallocatedInfo: 'Unallocated:', periodPrefix: 'Total Spent',
-        noExpenses: 'No expenses in this period.', noGoals: 'No goals yet.', savedLabel: 'Saved:', remainingLabel: 'Remaining:',
+        noExpenses: 'No expenses in this period.', noGoals: 'No savings goals yet.', savedLabel: 'Saved:', remainingLabel: 'Remaining:',
         addSavingsPrompt: 'Enter amount to add:', purchasedBtn: 'Purchased ✓', addSaveBtn: '+ Save',
         deleteConfirm: 'Are you sure you want to delete this?', deletedSuccess: 'Deleted successfully',
         resetConfirm: 'Are you sure you want to clear all data?', resetSuccess: 'Data cleared'
@@ -1057,10 +1056,13 @@
     }
 
     function addGoal() {
-      const n = document.getElementById('goal-name').value.trim(), tg = parseFloat(sanitizeNumericValue(document.getElementById('goal-target').value)), sv = parseFloat(sanitizeNumericValue(document.getElementById('goal-saved').value))||0, pr = document.getElementById('goal-priority').value;
-      if (!n || isNaN(tg) || tg <= 0) return;
-      state.goals.push({ id: 'g_' + Date.now(), name: n, target: tg, saved: Math.max(0, sv), priority: pr });
-      document.getElementById('goal-name').value = ''; document.getElementById('goal-target').value = ''; document.getElementById('goal-saved').value = '0';
+      const tg = parseFloat(sanitizeNumericValue(document.getElementById('goal-target').value));
+      const sv = parseFloat(sanitizeNumericValue(document.getElementById('goal-saved').value)) || 0;
+      const pr = document.getElementById('goal-priority').value;
+      if (isNaN(tg) || tg <= 0) return;
+      state.goals.push({ id: 'g_' + Date.now(), target: tg, saved: Math.max(0, sv), priority: pr });
+      document.getElementById('goal-target').value = '';
+      document.getElementById('goal-saved').value = '0';
       saveState(); renderAll(); showSavePopup();
     }
     function addSavingsToGoal(id) {
@@ -1068,9 +1070,10 @@
     }
     function markGoalPurchased(id) {
       const g = state.goals.find(x=>x.id===id); if (!g) return;
-      const msg = state.lang === 'ar' ? `تسجيل "${g.name}" كمصروف؟` : `Log "${g.name}" as expense?`;
+      const title = g.name && g.name.trim() ? g.name.trim() : (state.lang === 'ar' ? `تحويشة (${formatMoney(g.target)})` : `Savings (${formatMoney(g.target)})`);
+      const msg = state.lang === 'ar' ? `تسجيل "${title}" كمصروف؟` : `Log "${title}" as expense?`;
       showAppConfirm(msg, () => {
-        state.expenses.unshift({ id:'e_'+Date.now(), amount:g.target, categoryText:g.name, date:todayStr() });
+        state.expenses.unshift({ id:'e_'+Date.now(), amount:g.target, categoryText:title, date:todayStr() });
         state.goals = state.goals.filter(x=>x.id!==id);
         saveState();
         renderAll();
@@ -1230,9 +1233,12 @@
       document.getElementById('wishlist-total-remaining').textContent = formatMoney(state.goals.reduce((s,g)=>s+Math.max(0,g.target-g.saved),0));
       const le = document.getElementById('goals-list'); le.innerHTML = state.goals.length ? '' : `<p style="color:var(--text-muted);font-size:14px;text-align:center;padding:12px;">${t('noGoals')}</p>`;
       const pm = { high: t('prioHigh'), medium: t('prioMed'), low: t('prioLow') };
-      state.goals.forEach(g => {
+      state.goals.forEach((g, idx) => {
         const pct = Math.min(100, Math.round(g.saved/g.target*100));
-        le.innerHTML += `<div class="item-box"><div class="item-top"><div><strong>${g.name}</strong> <span class="badge badge-ok">${pm[g.priority]||''}</span></div><div style="font-weight:800;color:var(--primary);">${formatMoney(g.target)}</div></div><div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-bottom:10px;"><span>${t('savedLabel')} <b style="color:var(--primary);">${formatMoney(g.saved)}</b> (${toDigits(pct)}%)</span><span>${t('remainingLabel')} <b>${formatMoney(Math.max(0,g.target-g.saved))}</b></span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-sm" onclick="addSavingsToGoal('${g.id}')">${t('addSaveBtn')}</button><button class="btn btn-secondary btn-sm" onclick="markGoalPurchased('${g.id}')">${t('purchasedBtn')}</button><button class="btn btn-danger btn-sm" onclick="deleteGoal('${g.id}')">✕</button></div></div>`;
+        const goalTitle = g.name && g.name.trim()
+          ? g.name.trim()
+          : (state.lang === 'ar' ? `هدف ${toDigits(idx + 1)}` : `Goal #${idx + 1}`);
+        le.innerHTML += `<div class="item-box"><div class="item-top"><div><strong>${goalTitle}</strong> <span class="badge badge-ok">${pm[g.priority]||''}</span></div><div style="font-weight:800;color:var(--primary);">${formatMoney(g.target)}</div></div><div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-bottom:10px;"><span>${t('savedLabel')} <b style="color:var(--primary);">${formatMoney(g.saved)}</b> (${toDigits(pct)}%)</span><span>${t('remainingLabel')} <b>${formatMoney(Math.max(0,g.target-g.saved))}</b></span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-sm" onclick="addSavingsToGoal('${g.id}')">${t('addSaveBtn')}</button><button class="btn btn-secondary btn-sm" onclick="markGoalPurchased('${g.id}')">${t('purchasedBtn')}</button><button class="btn btn-danger btn-sm" onclick="deleteGoal('${g.id}')">✕</button></div></div>`;
       });
     }
 
