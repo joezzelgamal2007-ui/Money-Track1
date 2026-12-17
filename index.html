@@ -38,7 +38,7 @@
     .icon-btn { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 7px 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .icon-btn.install-highlight { background: var(--primary); color: #fff; border-color: var(--primary); }
     .welcome-card { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; border-radius: var(--radius); padding: 22px; margin-bottom: 18px; box-shadow: 0 10px 25px -5px rgba(5,150,105,0.35); }
-    .welcome-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .welcome-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .welcome-title { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .edit-name-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 32px; height: 32px; border-radius: 10px; cursor: pointer; }
     .home-mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(0,0,0,0.16); padding: 4px; border-radius: 12px; margin-bottom: 14px; }
@@ -94,7 +94,7 @@
     .tx-amount { font-weight: 800; font-size: 15px; color: var(--danger); }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; width: 100%; max-width: 400px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; width: 100%; max-width: 440px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); max-height: 85vh; overflow-y: auto; }
     .hidden { display: none !important; }
     .footer-tools { display: flex; justify-content: center; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
 
@@ -206,6 +206,22 @@
     </div>
   </div>
 
+  <!-- Auto-Backup History Modal -->
+  <div class="modal-backdrop" id="auto-backup-modal">
+    <div class="modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <h3 data-i18n="autoBackupModalTitle">النسخ الاحتياطية التلقائية</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeAutoBackupModal()">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;" id="auto-backup-desc"></p>
+      <div id="auto-backups-list" style="margin-bottom:14px;"></div>
+      <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="triggerScheduledMidnightBackup(true)" data-i18n="takeSnapshotNowBtn">📸 أخذ نسخة الآن</button>
+        <button class="btn btn-secondary btn-sm" onclick="closeAutoBackupModal()" data-i18n="okBtn">فهمت</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <header class="topbar">
       <div class="brand" onclick="navigate('home')">
@@ -226,7 +242,7 @@
             <span id="welcome-text">أهلاً يا يوسف</span>
             <button class="edit-name-btn" onclick="openNameModal()">✏️</button>
           </div>
-          <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:99px;" id="save-status-badge">💾 محفوظ</span>
+          <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:99px;" id="save-status-badge">💾 حفظ تلقائي نشط</span>
         </div>
         <div class="home-mode-tabs">
           <button class="home-mode-btn" data-period="daily" onclick="setBudgetPeriod('daily')" data-i18n="periodDaily">يومية</button>
@@ -260,8 +276,9 @@
       </section>
 
       <div class="footer-tools">
-        <button class="btn btn-secondary btn-sm" onclick="exportBackupJSON()" data-i18n="backupBtn">💾 حفظ نسخة احتياطية</button>
-        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('restore-file').click()" data-i18n="restoreBtn">📂 استرجاع نسخة</button>
+        <button class="btn btn-secondary btn-sm" onclick="openAutoBackupModal()" data-i18n="autoBackupsBtn">🕒 النسخ التلقائي (00:00)</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportBackupJSON()" data-i18n="backupBtn">💾 تصدير ملف نسخة</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('restore-file').click()" data-i18n="restoreBtn">📂 استرجاع ملف</button>
         <input type="file" id="restore-file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
         <button class="btn btn-danger btn-sm" onclick="resetAllData()" data-i18n="resetBtn">تصفير البيانات</button>
       </div>
@@ -415,11 +432,8 @@
 
     /* Strict Numeric Filter for all price & amount inputs */
     function sanitizeNumericValue(val) {
-      // Convert Arabic-Indic digits to Western digits
       let cleaned = String(val).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-      // Strip everything except digits and dot
       cleaned = cleaned.replace(/[^0-9.]/g, '');
-      // Allow only a single decimal point
       const parts = cleaned.split('.');
       if (parts.length > 2) {
         cleaned = parts[0] + '.' + parts.slice(1).join('');
@@ -523,6 +537,8 @@
     }
 
     const STORAGE_KEY = 'money_track_v5';
+    const AUTO_BACKUPS_KEY = 'money_track_auto_backups_v1';
+    const NAV_STATE_KEY = 'money_track_nav_state_v1';
     const IDB_NAME = 'MoneyTrackDB_v5', IDB_STORE = 'stateStore';
     const todayStr = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
 
@@ -557,26 +573,49 @@
     };
 
     let pendingCategories = [];
+    let currentView = 'home';
 
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
-    function saveToIDB(obj) {
+    /* Preserve View & Scroll Position Across Refreshes */
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    function saveNavPosition() {
+      try {
+        sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify({
+          view: currentView,
+          scrollY: window.scrollY || document.documentElement.scrollTop || 0
+        }));
+        localStorage.setItem(NAV_STATE_KEY, JSON.stringify({
+          view: currentView,
+          scrollY: window.scrollY || document.documentElement.scrollTop || 0
+        }));
+      } catch (e) {}
+    }
+    let scrollSaveTimeout = null;
+    window.addEventListener('scroll', () => {
+      if (scrollSaveTimeout) clearTimeout(scrollSaveTimeout);
+      scrollSaveTimeout = setTimeout(saveNavPosition, 120);
+    }, { passive: true });
+
+    function saveToIDB(obj, keyName = 'appState') {
       try {
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = (e) => e.target.result.createObjectStore(IDB_STORE);
         req.onsuccess = (e) => {
           const tx = e.target.result.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put(JSON.stringify(obj), 'appState');
+          tx.objectStore(IDB_STORE).put(JSON.stringify(obj), keyName);
         };
       } catch (e) {}
     }
 
-    function loadFromIDB(cb) {
+    function loadFromIDB(cb, keyName = 'appState') {
       try {
         const req = indexedDB.open(IDB_NAME, 1);
         req.onupgradeneeded = (e) => e.target.result.createObjectStore(IDB_STORE);
         req.onsuccess = (e) => {
-          const getReq = e.target.result.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get('appState');
+          const getReq = e.target.result.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(keyName);
           getReq.onsuccess = () => { if (getReq.result) cb(JSON.parse(getReq.result)); };
         };
       } catch (e) {}
@@ -605,16 +644,128 @@
       loadFromIDB((s) => { if (s) { state = mergeState(s); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); applyTheme(); applyLang(); renderAll(); } });
     }
 
+    /* Continuous Automatic Backup + Scheduled Daily 00:00 Backup */
+    function getAutoBackups() {
+      try {
+        const raw = localStorage.getItem(AUTO_BACKUPS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+
+    function saveAutoBackupsList(list) {
+      try {
+        const trimmed = list.slice(0, 7); // Keep last 7 daily snapshots
+        localStorage.setItem(AUTO_BACKUPS_KEY, JSON.stringify(trimmed));
+        saveToIDB(trimmed, 'dailyBackups');
+      } catch (e) {}
+    }
+
+    function triggerScheduledMidnightBackup(manualTrigger = false) {
+      const today = todayStr();
+      const nowTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      let backups = getAutoBackups();
+      const existingIdx = backups.findIndex(b => b.date === today);
+
+      if (existingIdx === -1 || manualTrigger) {
+        const snapshot = {
+          date: today,
+          time: manualTrigger ? nowTime : '00:00',
+          expensesCount: state.expenses.length,
+          customCount: state.customPurchases.length,
+          goalsCount: state.goals.length,
+          data: JSON.parse(JSON.stringify(state))
+        };
+        if (existingIdx !== -1) {
+          backups[existingIdx] = snapshot;
+        } else {
+          backups.unshift(snapshot);
+        }
+        saveAutoBackupsList(backups);
+        if (manualTrigger) {
+          renderAutoBackupsList();
+          showSavePopup(state.lang === 'ar' ? 'تم أخذ نسخة احتياطية' : 'Snapshot saved');
+        }
+      }
+    }
+
+    function scheduleNextMidnightBackup() {
+      // Run immediately on load to ensure today's 00:00 backup exists
+      triggerScheduledMidnightBackup(false);
+
+      // Calculate exact milliseconds until next 00:00:00 (midnight)
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1, 0);
+      const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
+
+      setTimeout(() => {
+        triggerScheduledMidnightBackup(false);
+        scheduleNextMidnightBackup();
+      }, msUntilMidnight);
+    }
+
+    function openAutoBackupModal() {
+      document.getElementById('auto-backup-desc').textContent = state.lang === 'ar'
+        ? 'يتم حفظ بياناتك تلقائياً مع كل حركة، بالإضافة إلى أخذ نسخة احتياطية يومية مجدولة الساعة 00:00 منتصف الليل.'
+        : 'Your data is auto-saved on every action, plus an automatic daily backup snapshot at 00:00 midnight.';
+      renderAutoBackupsList();
+      document.getElementById('auto-backup-modal').classList.add('open');
+    }
+    function closeAutoBackupModal() {
+      document.getElementById('auto-backup-modal').classList.remove('open');
+    }
+    function renderAutoBackupsList() {
+      const container = document.getElementById('auto-backups-list');
+      const backups = getAutoBackups();
+      if (!backups.length) {
+        container.innerHTML = `<p style="font-size:13px;color:var(--text-muted);text-align:center;padding:12px;">${state.lang === 'ar' ? 'لا توجد نسخ تلقائية مسجلة بعد.' : 'No automatic backups yet.'}</p>`;
+        return;
+      }
+      container.innerHTML = backups.map((b, idx) => `
+        <div class="tx-row">
+          <div>
+            <div class="tx-cat">📅 ${formatDayDate(b.date)} — <span style="color:var(--primary);">${toDigits(b.time || '00:00')}</span></div>
+            <div class="tx-meta">${state.lang === 'ar'
+              ? `مصاريف: ${toDigits(b.expensesCount)} | مشتريات: ${toDigits(b.customCount)} | أهداف: ${toDigits(b.goalsCount)}`
+              : `Expenses: ${b.expensesCount} | Purchases: ${b.customCount} | Goals: ${b.goalsCount}`}</div>
+          </div>
+          <button class="btn btn-sm" onclick="restoreAutoBackup(${idx})">${state.lang === 'ar' ? 'استعادة' : 'Restore'}</button>
+        </div>
+      `).join('');
+    }
+    function restoreAutoBackup(idx) {
+      const backups = getAutoBackups();
+      const target = backups[idx];
+      if (!target || !target.data) return;
+      const msg = state.lang === 'ar'
+        ? `استعادة نسخة يوم ${target.date}؟`
+        : `Restore backup from ${target.date}?`;
+      closeAutoBackupModal();
+      showAppConfirm(msg, () => {
+        state = mergeState(target.data);
+        saveState();
+        applyTheme();
+        applyLang();
+        renderAll();
+        showSavePopup(state.lang === 'ar' ? 'تم استعادة النسخة' : 'Backup restored');
+      }, true);
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        saveToIDB(state);
+        saveToIDB(state, 'appState');
+        // Also keep live rolling auto-backup updated continuously
+        saveToIDB({ updatedAt: new Date().toISOString(), state }, 'liveAutoBackup');
         const b = document.getElementById('save-status-badge');
-        if (b) { b.textContent = state.lang === 'ar' ? '✓ تم الحفظ' : '✓ Saved'; setTimeout(() => b.textContent = state.lang === 'ar' ? '💾 محفوظ' : '💾 Saved', 1200); }
+        if (b) {
+          b.textContent = state.lang === 'ar' ? '✓ تم الحفظ التلقائي' : '✓ Auto-Saved';
+          setTimeout(() => b.textContent = state.lang === 'ar' ? '💾 حفظ تلقائي نشط' : '💾 Auto-Backup On', 1400);
+        }
       } catch (e) {}
     }
-    window.addEventListener('beforeunload', saveState);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveState(); });
+    window.addEventListener('beforeunload', () => { saveState(); saveNavPosition(); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { saveState(); saveNavPosition(); } });
 
     const i18n = {
       ar: {
@@ -629,7 +780,8 @@
         nav2Title: 'اللي تم صرفه', nav2Desc: 'سجّل مصاريفك وفلترها باليوم أو الأسبوع أو الشهر',
         nav3Title: 'قائمة المشتريات والادخار', nav3Desc: 'سجّل الحاجات اللي عايز تشتريها وتابع تحويشك ليها',
         nav4Title: 'سجل مشتريات فترة محددة', nav4Desc: 'حدد اليوم وسجّل كل حاجة اشتريتها بالكلمة والمبلغ',
-        backupBtn: '💾 حفظ نسخة احتياطية', restoreBtn: '📂 استرجاع نسخة', resetBtn: 'تصفير البيانات', backHome: 'الرئيسية →',
+        autoBackupsBtn: '🕒 النسخ التلقائي (00:00)', autoBackupModalTitle: 'النسخ الاحتياطية التلقائية', takeSnapshotNowBtn: '📸 أخذ نسخة الآن',
+        backupBtn: '💾 تصدير ملف نسخة', restoreBtn: '📂 استرجاع ملف', resetBtn: 'تصفير البيانات', backHome: 'الرئيسية →',
         saveBudgetBtn: 'حفظ الميزانية',
         addCategoryTitle: 'نظم فلوسك', catNameLabel: 'المنتج', catLimitLabel: 'الحد المخصص', addCatBtn: '+ إضافة الفئة',
         reviewListTitle: '📋 قائمة المراجعة (لم تُحفظ بعد)', saveEditBtn: 'حفظ التعديل',
@@ -663,7 +815,8 @@
         nav2Title: 'Expenses Log', nav2Desc: 'Log expenses and filter by day, week, or month',
         nav3Title: 'Wishlist & Savings', nav3Desc: 'Track items you want to buy and your savings',
         nav4Title: 'Daily Purchases Log', nav4Desc: 'Select a day and log exact items bought by name & price',
-        backupBtn: '💾 Save Backup', restoreBtn: '📂 Restore Backup', resetBtn: 'Reset Data', backHome: '← Home',
+        autoBackupsBtn: '🕒 Auto-Backups (00:00)', autoBackupModalTitle: 'Automatic Daily Backups', takeSnapshotNowBtn: '📸 Backup Now',
+        backupBtn: '💾 Export File', restoreBtn: '📂 Import File', resetBtn: 'Reset Data', backHome: '← Home',
         saveBudgetBtn: 'Save Budget',
         addCategoryTitle: 'Organize Your Money', catNameLabel: 'Product', catLimitLabel: 'Allocated Limit', addCatBtn: '+ Add Category',
         reviewListTitle: '📋 Review List (Not Saved Yet)', saveEditBtn: 'Save',
@@ -714,10 +867,22 @@
       return new Date(dateStr + 'T12:00:00').toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-US', { weekday: 'long' });
     }
 
-    function navigate(v) {
-      ['home','organize','spending','wishlist','customPeriod'].forEach(x => document.getElementById(`view-${x}`).classList.toggle('hidden', x !== v));
-      renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    function navigate(v, preserveScroll = false, targetScrollY = 0) {
+      const validViews = ['home','organize','spending','wishlist','customPeriod'];
+      currentView = validViews.includes(v) ? v : 'home';
+      validViews.forEach(x => document.getElementById(`view-${x}`).classList.toggle('hidden', x !== currentView));
+      renderAll();
+      if (preserveScroll) {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: targetScrollY, behavior: 'instant' });
+          saveNavPosition();
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(saveNavPosition, 50);
+      }
     }
+
     function applyTheme() { document.documentElement.classList.toggle('dark', state.theme === 'dark'); document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙'; }
     function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); }
     function applyLang() {
@@ -725,7 +890,7 @@
       document.documentElement.lang = state.lang; document.documentElement.dir = ar ? 'rtl' : 'ltr';
       document.getElementById('lang-btn').textContent = ar ? 'EN' : 'عربي';
       document.getElementById('install-top-text').textContent = t('installTop');
-      document.getElementById('save-status-badge').textContent = ar ? '💾 محفوظ' : '💾 Saved';
+      document.getElementById('save-status-badge').textContent = ar ? '💾 حفظ تلقائي نشط' : '💾 Auto-Backup On';
       ['arrow-1','arrow-2','arrow-3','arrow-4'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ar ? '←' : '→'; });
       document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.getAttribute('data-i18n')));
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => el.placeholder = t(el.getAttribute('data-i18n-placeholder')));
@@ -1047,7 +1212,23 @@
 
     function renderAll() { renderHome(); renderOrganize(); renderSpending(); renderWishlist(); renderCustomPeriod(); }
 
-    applyTheme(); applyLang(); renderAll();
+    /* Initialize App & Restore View + Scroll Position */
+    applyTheme();
+    applyLang();
+    (function restoreSessionPosition() {
+      let savedNav = null;
+      try {
+        const raw = sessionStorage.getItem(NAV_STATE_KEY) || localStorage.getItem(NAV_STATE_KEY);
+        if (raw) savedNav = JSON.parse(raw);
+      } catch (e) {}
+      if (savedNav && savedNav.view) {
+        navigate(savedNav.view, true, Number(savedNav.scrollY) || 0);
+      } else {
+        renderAll();
+      }
+    })();
+
+    scheduleNextMidnightBackup();
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   </script>
 </body>
