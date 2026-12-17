@@ -197,7 +197,7 @@
       <h3 style="margin-bottom:12px;" id="add-savings-title">إضافة مبلغ للتحويش</h3>
       <div class="form-group" style="margin-bottom:14px;">
         <label id="add-savings-label">المبلغ المضاف</label>
-        <input type="number" id="add-savings-input" min="1" step="any" />
+        <input type="text" inputmode="decimal" class="num-only" id="add-savings-input" />
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="btn btn-secondary" onclick="closeAddSavingsModal()" data-i18n="cancelBtn">إلغاء</button>
@@ -279,7 +279,7 @@
       <div class="card">
         <div class="card-title" id="set-budget-title">الميزانية الشهرية الإجمالية</div>
         <div class="form-grid">
-          <div class="form-group"><label id="budget-input-label">المبلغ المتاح للشهر</label><input type="number" id="monthly-budget-input" min="0" /></div>
+          <div class="form-group"><label id="budget-input-label">المبلغ المتاح للشهر</label><input type="text" inputmode="decimal" class="num-only" id="monthly-budget-input" /></div>
           <div class="form-group" style="justify-content:flex-end;"><button class="btn" onclick="saveMonthlyBudget()" data-i18n="saveBudgetBtn">حفظ الميزانية</button></div>
         </div>
         <div style="margin-top:12px;font-size:13px;color:var(--text-muted);" id="budget-allocation-summary"></div>
@@ -289,7 +289,7 @@
         <div class="card-title" data-i18n="addCategoryTitle">نظم فلوسك</div>
         <div class="form-grid">
           <div class="form-group"><label data-i18n="catNameLabel">المنتج</label><input type="text" id="new-cat-name" /></div>
-          <div class="form-group"><label data-i18n="catLimitLabel">الحد المخصص</label><input type="number" id="new-cat-limit" min="0" /></div>
+          <div class="form-group"><label data-i18n="catLimitLabel">الحد المخصص</label><input type="text" inputmode="decimal" class="num-only" id="new-cat-limit" /></div>
           <div class="form-group full"><button class="btn" onclick="addCategoryDraft()" data-i18n="addCatBtn">+ إضافة الفئة</button></div>
         </div>
 
@@ -320,7 +320,7 @@
       <div class="card">
         <div class="card-title" data-i18n="logExpenseTitle">تسجيل مصروف جديد</div>
         <div class="form-grid">
-          <div class="form-group"><label data-i18n="amountLabel">المبلغ</label><input type="number" id="exp-amount" min="1" step="any" /></div>
+          <div class="form-group"><label data-i18n="amountLabel">المبلغ</label><input type="text" inputmode="decimal" class="num-only" id="exp-amount" /></div>
           <div class="form-group"><label data-i18n="categoryLabel">الفئة</label><select id="exp-category"></select></div>
           <div class="form-group"><label data-i18n="dateLabel">التاريخ</label><input type="date" id="exp-date" /></div>
           <div class="form-group"><label data-i18n="noteLabel">ملاحظة</label><input type="text" id="exp-note" /></div>
@@ -345,8 +345,8 @@
         <div class="card-title" data-i18n="addGoalTitle">إضافة حاجة عايز تشتريها</div>
         <div class="form-grid">
           <div class="form-group"><label data-i18n="goalNameLabel">اسم الحاجة</label><input type="text" id="goal-name" /></div>
-          <div class="form-group"><label data-i18n="goalTargetLabel">السعر المستهدف</label><input type="number" id="goal-target" min="1" /></div>
-          <div class="form-group"><label data-i18n="goalInitialLabel">مبلغ محوّش حالياً</label><input type="number" id="goal-saved" min="0" value="0" /></div>
+          <div class="form-group"><label data-i18n="goalTargetLabel">السعر المستهدف</label><input type="text" inputmode="decimal" class="num-only" id="goal-target" /></div>
+          <div class="form-group"><label data-i18n="goalInitialLabel">مبلغ محوّش حالياً</label><input type="text" inputmode="decimal" class="num-only" id="goal-saved" value="0" /></div>
           <div class="form-group"><label data-i18n="goalPriorityLabel">الأولوية</label><select id="goal-priority"><option value="high" data-i18n="prioHigh">عالية</option><option value="medium" selected data-i18n="prioMed">متوسطة</option><option value="low" data-i18n="prioLow">عادية</option></select></div>
           <div class="form-group full"><button class="btn" onclick="addGoal()" data-i18n="addGoalBtn">+ إضافة للقائمة</button></div>
         </div>
@@ -367,7 +367,7 @@
         <div class="card-title" data-i18n="logItemTitle">سجّل حاجة اشتريتها</div>
         <div class="form-grid">
           <div class="form-group full"><label data-i18n="itemDescLabel">اسم حاجة اشتريتها</label><input type="text" id="cp-item-name" data-i18n-placeholder="enterItemPlaceholder" placeholder="دخل الحاجة" /></div>
-          <div class="form-group"><label data-i18n="amountLabel">المبلغ</label><input type="number" id="cp-item-amount" min="0.5" step="any" data-i18n-placeholder="enterPricePlaceholder" placeholder="دخل السعر" /></div>
+          <div class="form-group"><label data-i18n="amountLabel">المبلغ</label><input type="text" inputmode="decimal" class="num-only" id="cp-item-amount" data-i18n-placeholder="enterPricePlaceholder" placeholder="دخل السعر" /></div>
           <div class="form-group"><label data-i18n="dayDateLabel">اليوم والتاريخ</label><input type="date" id="cp-item-date" /></div>
           <div class="form-group full"><button class="btn btn-purple" onclick="addCustomPurchase()" data-i18n="addPurchaseBtn">+ حفظ في السجل</button></div>
         </div>
@@ -412,6 +412,29 @@
         document.getElementById('apple-icon').href = url; document.getElementById('favicon').href = url;
       } catch (e) {}
     })();
+
+    /* Strict Numeric Filter for all price & amount inputs */
+    function sanitizeNumericValue(val) {
+      // Convert Arabic-Indic digits to Western digits
+      let cleaned = String(val).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      // Strip everything except digits and dot
+      cleaned = cleaned.replace(/[^0-9.]/g, '');
+      // Allow only a single decimal point
+      const parts = cleaned.split('.');
+      if (parts.length > 2) {
+        cleaned = parts[0] + '.' + parts.slice(1).join('');
+      }
+      return cleaned;
+    }
+
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.classList && e.target.classList.contains('num-only')) {
+        const filtered = sanitizeNumericValue(e.target.value);
+        if (e.target.value !== filtered) {
+          e.target.value = filtered;
+        }
+      }
+    });
 
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
@@ -489,7 +512,7 @@
     }
     function submitAddSavings() {
       const g = state.goals.find(x => x.id === activeSavingsGoalId);
-      const v = parseFloat(document.getElementById('add-savings-input').value);
+      const v = parseFloat(sanitizeNumericValue(document.getElementById('add-savings-input').value));
       closeAddSavingsModal();
       if (g && !isNaN(v) && v > 0) {
         g.saved += v;
@@ -741,7 +764,7 @@
     }
 
     function saveMonthlyBudget() {
-      const v = parseFloat(document.getElementById('monthly-budget-input').value);
+      const v = parseFloat(sanitizeNumericValue(document.getElementById('monthly-budget-input').value));
       if (!isNaN(v) && v >= 0) {
         state.budgets[state.budgetPeriod] = v;
         saveState(); renderAll(); showSavePopup();
@@ -750,7 +773,7 @@
 
     function addCategoryDraft() {
       const n = document.getElementById('new-cat-name').value.trim();
-      const l = parseFloat(document.getElementById('new-cat-limit').value);
+      const l = parseFloat(sanitizeNumericValue(document.getElementById('new-cat-limit').value));
       if (!n || isNaN(l) || l < 0) return;
       pendingCategories.push({ id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), nameAr: n, nameEn: n, limit: l });
       document.getElementById('new-cat-name').value = '';
@@ -798,7 +821,7 @@
     }
     function setFilterDays(d) { state.filterDays = d; saveState(); renderSpending(); }
     function addExpense() {
-      const a = parseFloat(document.getElementById('exp-amount').value), c = document.getElementById('exp-category').value, d = document.getElementById('exp-date').value || todayStr(), n = document.getElementById('exp-note').value.trim();
+      const a = parseFloat(sanitizeNumericValue(document.getElementById('exp-amount').value)), c = document.getElementById('exp-category').value, d = document.getElementById('exp-date').value || todayStr(), n = document.getElementById('exp-note').value.trim();
       if (isNaN(a) || a <= 0) return;
       state.expenses.unshift({ id: 'e_' + Date.now(), amount: a, categoryId: c, date: d, note: n });
       document.getElementById('exp-amount').value = ''; document.getElementById('exp-note').value = '';
@@ -829,7 +852,7 @@
     }
 
     function addGoal() {
-      const n = document.getElementById('goal-name').value.trim(), tg = parseFloat(document.getElementById('goal-target').value), sv = parseFloat(document.getElementById('goal-saved').value)||0, pr = document.getElementById('goal-priority').value;
+      const n = document.getElementById('goal-name').value.trim(), tg = parseFloat(sanitizeNumericValue(document.getElementById('goal-target').value)), sv = parseFloat(sanitizeNumericValue(document.getElementById('goal-saved').value))||0, pr = document.getElementById('goal-priority').value;
       if (!n || isNaN(tg) || tg <= 0) return;
       state.goals.push({ id: 'g_' + Date.now(), name: n, target: tg, saved: Math.max(0, sv), priority: pr });
       document.getElementById('goal-name').value = ''; document.getElementById('goal-target').value = ''; document.getElementById('goal-saved').value = '0';
@@ -870,7 +893,7 @@
     }
     function addCustomPurchase() {
       const item = document.getElementById('cp-item-name').value.trim();
-      const amount = parseFloat(document.getElementById('cp-item-amount').value);
+      const amount = parseFloat(sanitizeNumericValue(document.getElementById('cp-item-amount').value));
       const date = document.getElementById('cp-item-date').value || state.selectedDay || todayStr();
       if (!item || isNaN(amount) || amount <= 0) return;
       state.customPurchases.unshift({ id: 'cp_' + Date.now(), item, amount, date });
