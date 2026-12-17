@@ -72,6 +72,7 @@
     .btn-purple { background: var(--purple); }
     .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger-solid { background: var(--danger); color: #fff; }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
     .progress-wrap { background: var(--surface-alt); height: 10px; border-radius: 99px; overflow: hidden; margin: 8px 0; }
     .progress-bar { height: 100%; border-radius: 99px; background: var(--primary); transition: width 0.3s; }
@@ -91,9 +92,9 @@
     .tx-meta { font-size: 12px; color: var(--text-muted); }
     .tx-right { display: flex; align-items: center; gap: 10px; }
     .tx-amount { font-weight: 800; font-size: 15px; color: var(--danger); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; width: 100%; max-width: 420px; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; width: 100%; max-width: 400px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); }
     .hidden { display: none !important; }
     .footer-tools { display: flex; justify-content: center; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
 
@@ -126,6 +127,18 @@
       font-size: 14px;
     }
 
+    /* Custom App Confirm Dialog */
+    .confirm-box { text-align: center; }
+    .confirm-icon {
+      width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800;
+      background: var(--danger-soft); color: var(--danger);
+    }
+    .confirm-icon.primary { background: var(--primary-soft); color: var(--primary); }
+    .confirm-msg { font-size: 16px; font-weight: 700; margin-bottom: 18px; color: var(--text); }
+    .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+    .confirm-actions .btn { flex: 1; }
+
     /* Pop-up Toast Notification */
     .save-popup {
       position: fixed;
@@ -146,20 +159,51 @@
       text-align: center;
       min-width: 220px;
     }
+    .save-popup.danger { border-color: var(--danger); }
     .save-popup.show { display: flex; }
     .save-popup-icon {
       width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: #fff;
       display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800;
     }
+    .save-popup.danger .save-popup-icon { background: var(--danger); }
     .save-popup-text { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .save-popup.danger .save-popup-text { color: var(--danger); }
 
     @media (max-width: 520px) { .summary-grid, .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+  <!-- App Toast Notification -->
   <div id="save-popup" class="save-popup" onclick="this.classList.remove('show')">
-    <div class="save-popup-icon">✓</div>
+    <div class="save-popup-icon" id="save-popup-icon">✓</div>
     <div class="save-popup-text" id="save-popup-text">اتحفظت بنجاح</div>
+  </div>
+
+  <!-- Custom In-App Confirm Modal -->
+  <div class="modal-backdrop" id="app-confirm-modal">
+    <div class="modal confirm-box">
+      <div class="confirm-icon" id="app-confirm-icon">🗑️</div>
+      <div class="confirm-msg" id="app-confirm-msg">تأكيد الحذف؟</div>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" onclick="closeAppConfirm()" id="app-confirm-cancel">إلغاء</button>
+        <button class="btn btn-danger-solid" id="app-confirm-ok">نعم، احذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom In-App Add Savings Modal -->
+  <div class="modal-backdrop" id="add-savings-modal">
+    <div class="modal">
+      <h3 style="margin-bottom:12px;" id="add-savings-title">إضافة مبلغ للتحويش</h3>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label id="add-savings-label">المبلغ المضاف</label>
+        <input type="number" id="add-savings-input" min="1" step="any" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn btn-secondary" onclick="closeAddSavingsModal()" data-i18n="cancelBtn">إلغاء</button>
+        <button class="btn" onclick="submitAddSavings()" data-i18n="saveBtn">حفظ</button>
+      </div>
+    </div>
   </div>
 
   <div class="container">
@@ -226,7 +270,6 @@
     <main id="view-organize" class="hidden">
       <div class="section-header"><h2 class="section-title" data-i18n="nav1Title">تنظيم المصاريف</h2><button class="back-btn" onclick="navigate('home')" data-i18n="backHome">الرئيسية</button></div>
 
-      <!-- اختيار نوع الميزانية: يومية / أسبوعية / شهرية -->
       <div class="filter-pills">
         <button class="pill org-period-pill" data-period="daily" onclick="setBudgetPeriod('daily')" data-i18n="periodDaily">يومية</button>
         <button class="pill org-period-pill" data-period="weekly" onclick="setBudgetPeriod('weekly')" data-i18n="periodWeekly">أسبوعية</button>
@@ -242,7 +285,6 @@
         <div style="margin-top:12px;font-size:13px;color:var(--text-muted);" id="budget-allocation-summary"></div>
       </div>
 
-      <!-- قسم نظم فلوسك مع قائمة المراجعة وزر حفظ التعديل -->
       <div class="card">
         <div class="card-title" data-i18n="addCategoryTitle">نظم فلوسك</div>
         <div class="form-grid">
@@ -382,15 +424,79 @@
     }
     function closeInstallModal() { document.getElementById('install-modal').classList.remove('open'); }
 
+    /* Custom In-App Toast */
     let popupTimer = null;
-    function showSavePopup() {
+    function showSavePopup(customText, isDanger = false) {
       const popup = document.getElementById('save-popup');
       const textEl = document.getElementById('save-popup-text');
+      const iconEl = document.getElementById('save-popup-icon');
       if (!popup || !textEl) return;
-      textEl.textContent = state.lang === 'ar' ? 'اتحفظت بنجاح' : 'Saved successfully';
+      textEl.textContent = customText || (state.lang === 'ar' ? 'اتحفظت بنجاح' : 'Saved successfully');
+      iconEl.textContent = isDanger ? '🗑️' : '✓';
+      popup.classList.toggle('danger', !!isDanger);
       popup.classList.add('show');
       if (popupTimer) clearTimeout(popupTimer);
       popupTimer = setTimeout(() => { popup.classList.remove('show'); }, 1800);
+    }
+
+    /* Custom In-App Confirm Modal */
+    let confirmCallback = null;
+    function showAppConfirm(message, onConfirm, isPrimary = false) {
+      const modal = document.getElementById('app-confirm-modal');
+      const msgEl = document.getElementById('app-confirm-msg');
+      const iconEl = document.getElementById('app-confirm-icon');
+      const okBtn = document.getElementById('app-confirm-ok');
+      const cancelBtn = document.getElementById('app-confirm-cancel');
+      msgEl.textContent = message;
+      cancelBtn.textContent = t('cancelBtn');
+      if (isPrimary) {
+        iconEl.textContent = '✓';
+        iconEl.classList.add('primary');
+        okBtn.className = 'btn';
+        okBtn.textContent = state.lang === 'ar' ? 'نعم، تأكيد' : 'Yes, Confirm';
+      } else {
+        iconEl.textContent = '🗑️';
+        iconEl.classList.remove('primary');
+        okBtn.className = 'btn btn-danger-solid';
+        okBtn.textContent = state.lang === 'ar' ? 'نعم، احذف' : 'Yes, Delete';
+      }
+      confirmCallback = onConfirm;
+      okBtn.onclick = () => {
+        const fn = confirmCallback;
+        closeAppConfirm();
+        if (fn) fn();
+      };
+      modal.classList.add('open');
+    }
+    function closeAppConfirm() {
+      document.getElementById('app-confirm-modal').classList.remove('open');
+      confirmCallback = null;
+    }
+
+    /* Custom In-App Add Savings Modal */
+    let activeSavingsGoalId = null;
+    function openAddSavingsModal(id) {
+      activeSavingsGoalId = id;
+      document.getElementById('add-savings-title').textContent = state.lang === 'ar' ? 'إضافة مبلغ للتحويش' : 'Add Savings';
+      document.getElementById('add-savings-label').textContent = t('addSavingsPrompt');
+      document.getElementById('add-savings-input').value = '';
+      document.getElementById('add-savings-modal').classList.add('open');
+      setTimeout(() => document.getElementById('add-savings-input').focus(), 50);
+    }
+    function closeAddSavingsModal() {
+      document.getElementById('add-savings-modal').classList.remove('open');
+      activeSavingsGoalId = null;
+    }
+    function submitAddSavings() {
+      const g = state.goals.find(x => x.id === activeSavingsGoalId);
+      const v = parseFloat(document.getElementById('add-savings-input').value);
+      closeAddSavingsModal();
+      if (g && !isNaN(v) && v > 0) {
+        g.saved += v;
+        saveState();
+        renderAll();
+        showSavePopup();
+      }
     }
 
     const STORAGE_KEY = 'money_track_v5';
@@ -519,7 +625,8 @@
         allocatedInfo: 'الموزع:', unallocatedInfo: 'المتبقي:', periodPrefix: 'إجمالي المصروفات',
         noExpenses: 'لا توجد مصروفات في هذه الفترة.', noGoals: 'لا توجد أهداف بعد.', savedLabel: 'محوّش:', remainingLabel: 'متبقي:',
         addSavingsPrompt: 'أدخل المبلغ المضاف للتحويش:', purchasedBtn: 'تم الشراء ✓', addSaveBtn: '+ تحويش',
-        deleteConfirm: 'تأكيد الحذف؟', resetConfirm: 'مسح جميع البيانات؟'
+        deleteConfirm: 'هل أنت متأكد من الحذف؟', deletedSuccess: 'تم الحذف بنجاح',
+        resetConfirm: 'هل أنت متأكد من مسح جميع البيانات؟', resetSuccess: 'تم تصفير البيانات'
       },
       en: {
         welcome: 'Welcome,', installTop: 'Install',
@@ -552,7 +659,8 @@
         allocatedInfo: 'Allocated:', unallocatedInfo: 'Unallocated:', periodPrefix: 'Total Spent',
         noExpenses: 'No expenses in this period.', noGoals: 'No goals yet.', savedLabel: 'Saved:', remainingLabel: 'Remaining:',
         addSavingsPrompt: 'Enter amount to add:', purchasedBtn: 'Purchased ✓', addSaveBtn: '+ Save',
-        deleteConfirm: 'Confirm delete?', resetConfirm: 'Clear all data?'
+        deleteConfirm: 'Are you sure you want to delete this?', deletedSuccess: 'Deleted successfully',
+        resetConfirm: 'Are you sure you want to clear all data?', resetSuccess: 'Data cleared'
       }
     };
 
@@ -681,10 +789,12 @@
     }
 
     function deleteCategory(id) {
-      if (confirm(t('deleteConfirm'))) {
+      showAppConfirm(t('deleteConfirm'), () => {
         state.categoriesByPeriod[state.budgetPeriod] = getActiveCategories().filter(c => c.id !== id);
-        saveState(); renderAll();
-      }
+        saveState();
+        renderAll();
+        showSavePopup(t('deletedSuccess'), true);
+      });
     }
     function setFilterDays(d) { state.filterDays = d; saveState(); renderSpending(); }
     function addExpense() {
@@ -694,7 +804,14 @@
       document.getElementById('exp-amount').value = ''; document.getElementById('exp-note').value = '';
       saveState(); renderAll(); showSavePopup();
     }
-    function deleteExpense(id) { if (confirm(t('deleteConfirm'))) { state.expenses = state.expenses.filter(e => e.id !== id); saveState(); renderAll(); } }
+    function deleteExpense(id) {
+      showAppConfirm(t('deleteConfirm'), () => {
+        state.expenses = state.expenses.filter(e => e.id !== id);
+        saveState();
+        renderAll();
+        showSavePopup(t('deletedSuccess'), true);
+      });
+    }
     function exportCSV() {
       const allCats = getAllCategories();
       const rows = [
@@ -718,14 +835,29 @@
       document.getElementById('goal-name').value = ''; document.getElementById('goal-target').value = ''; document.getElementById('goal-saved').value = '0';
       saveState(); renderAll(); showSavePopup();
     }
-    function addSavingsToGoal(id) { const g = state.goals.find(x=>x.id===id); if (!g) return; const v = parseFloat(prompt(t('addSavingsPrompt'))); if (!isNaN(v) && v > 0) { g.saved += v; saveState(); renderAll(); showSavePopup(); } }
+    function addSavingsToGoal(id) {
+      openAddSavingsModal(id);
+    }
     function markGoalPurchased(id) {
       const g = state.goals.find(x=>x.id===id); if (!g) return;
       const defaultCatId = getActiveCategories()[0]?.id || getAllCategories()[0]?.id || 'c1';
-      if (confirm(state.lang==='ar' ? `تسجيل "${g.name}" كمصروف؟` : `Log "${g.name}" as expense?`)) state.expenses.unshift({ id:'e_'+Date.now(), amount:g.target, categoryId:defaultCatId, date:todayStr(), note:g.name });
-      state.goals = state.goals.filter(x=>x.id!==id); saveState(); renderAll(); showSavePopup();
+      const msg = state.lang === 'ar' ? `تسجيل "${g.name}" كمصروف؟` : `Log "${g.name}" as expense?`;
+      showAppConfirm(msg, () => {
+        state.expenses.unshift({ id:'e_'+Date.now(), amount:g.target, categoryId:defaultCatId, date:todayStr(), note:g.name });
+        state.goals = state.goals.filter(x=>x.id!==id);
+        saveState();
+        renderAll();
+        showSavePopup();
+      }, true);
     }
-    function deleteGoal(id) { if (confirm(t('deleteConfirm'))) { state.goals = state.goals.filter(x=>x.id!==id); saveState(); renderAll(); } }
+    function deleteGoal(id) {
+      showAppConfirm(t('deleteConfirm'), () => {
+        state.goals = state.goals.filter(x=>x.id!==id);
+        saveState();
+        renderAll();
+        showSavePopup(t('deletedSuccess'), true);
+      });
+    }
 
     function updateSelectedDay() {
       const d = document.getElementById('selected-day-date').value;
@@ -747,7 +879,14 @@
       document.getElementById('cp-item-amount').value = '';
       saveState(); renderCustomPeriod(); showSavePopup();
     }
-    function deleteCustomPurchase(id) { if (confirm(t('deleteConfirm'))) { state.customPurchases = state.customPurchases.filter(p => p.id !== id); saveState(); renderCustomPeriod(); } }
+    function deleteCustomPurchase(id) {
+      showAppConfirm(t('deleteConfirm'), () => {
+        state.customPurchases = state.customPurchases.filter(p => p.id !== id);
+        saveState();
+        renderCustomPeriod();
+        showSavePopup(t('deletedSuccess'), true);
+      });
+    }
     function getFilteredCustomPurchases() {
       const day = state.selectedDay || todayStr();
       return state.customPurchases.filter(p => p.date === day);
@@ -774,10 +913,21 @@
     function importBackupJSON(ev) {
       const f = ev.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = (e) => { try { state = mergeState(JSON.parse(e.target.result)); saveState(); applyTheme(); applyLang(); renderAll(); showSavePopup(); } catch(err) { alert('Invalid file'); } };
+      r.onload = (e) => { try { state = mergeState(JSON.parse(e.target.result)); saveState(); applyTheme(); applyLang(); renderAll(); showSavePopup(); } catch(err) { showSavePopup('ملف غير صالح', true); } };
       r.readAsText(f); ev.target.value = '';
     }
-    function resetAllData() { if (confirm(t('resetConfirm'))) { state.budgets = { daily: 0, weekly: 0, monthly: 0 }; state.expenses = []; state.goals = []; state.customPurchases = []; pendingCategories = []; saveState(); renderAll(); } }
+    function resetAllData() {
+      showAppConfirm(t('resetConfirm'), () => {
+        state.budgets = { daily: 0, weekly: 0, monthly: 0 };
+        state.expenses = [];
+        state.goals = [];
+        state.customPurchases = [];
+        pendingCategories = [];
+        saveState();
+        renderAll();
+        showSavePopup(t('resetSuccess'), true);
+      });
+    }
 
     function renderHome() {
       const name = state.lang === 'ar' ? (state.userNameAr || 'يوسف') : (state.userNameEn || 'Youssef');
