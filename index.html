@@ -67,6 +67,7 @@
     input:focus, select:focus { border-color: var(--primary); }
     .btn { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 11px 18px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-purple { background: var(--purple); }
+    .btn-accent { background: var(--accent); }
     .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
@@ -93,6 +94,35 @@
     .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; width: 100%; max-width: 420px; }
     .hidden { display: none !important; }
     .footer-tools { display: flex; justify-content: center; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
+
+    /* Review Draft Box */
+    .review-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1.5px dashed var(--accent);
+    }
+    .review-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
 
     /* Pop-up Toast Notification */
     .save-popup {
@@ -210,14 +240,26 @@
         </div>
         <div style="margin-top:12px;font-size:13px;color:var(--text-muted);" id="budget-allocation-summary"></div>
       </div>
+
+      <!-- قسم نظم فلوسك مع قائمة المراجعة وزر حفظ التعديل -->
       <div class="card">
-        <div class="card-title" data-i18n="addCategoryTitle">إضافة فئة مصاريف جديدة</div>
+        <div class="card-title" data-i18n="addCategoryTitle">نظم فلوسك</div>
         <div class="form-grid">
-          <div class="form-group"><label data-i18n="catNameLabel">اسم الفئة</label><input type="text" id="new-cat-name" /></div>
+          <div class="form-group"><label data-i18n="catNameLabel">المنتج</label><input type="text" id="new-cat-name" /></div>
           <div class="form-group"><label data-i18n="catLimitLabel">الحد المخصص</label><input type="number" id="new-cat-limit" min="0" /></div>
-          <div class="form-group full"><button class="btn" onclick="addCategory()" data-i18n="addCatBtn">+ إضافة الفئة</button></div>
+          <div class="form-group full"><button class="btn btn-accent" onclick="addCategoryDraft()" data-i18n="addCatBtn">+ إضافة الفئة</button></div>
+        </div>
+
+        <div id="pending-categories-box" class="review-box hidden">
+          <div class="review-title">
+            <span data-i18n="reviewListTitle">📋 قائمة المراجعة (لم تُحفظ بعد)</span>
+            <span id="pending-count-badge" class="badge badge-ok">٠</span>
+          </div>
+          <div id="pending-categories-list"></div>
+          <button class="btn" style="width:100%;margin-top:6px;" onclick="commitPendingCategories()" data-i18n="saveEditBtn">حفظ التعديل</button>
         </div>
       </div>
+
       <div class="card"><div class="card-title" data-i18n="categoriesListTitle">متابعة ميزانية الفئات</div><div id="categories-list"></div></div>
     </main>
 
@@ -368,6 +410,8 @@
       expenses: [], goals: [], customPurchases: []
     };
 
+    let pendingCategories = [];
+
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
     function saveToIDB(obj) {
@@ -431,7 +475,8 @@
         nav4Title: 'سجل مشتريات فترة محددة', nav4Desc: 'حدد اليوم وسجّل كل حاجة اشتريتها بالكلمة والمبلغ',
         backupBtn: '💾 حفظ نسخة احتياطية', restoreBtn: '📂 استرجاع نسخة', resetBtn: 'تصفير البيانات', backHome: 'الرئيسية →',
         setBudgetTitle: 'الميزانية الشهرية الإجمالية', budgetInputLabel: 'المبلغ المتاح للشهر', saveBudgetBtn: 'حفظ الميزانية',
-        addCategoryTitle: 'إضافة فئة مصاريف جديدة', catNameLabel: 'اسم الفئة', catLimitLabel: 'الحد المخصص', addCatBtn: '+ إضافة الفئة',
+        addCategoryTitle: 'نظم فلوسك', catNameLabel: 'المنتج', catLimitLabel: 'الحد المخصص', addCatBtn: '+ إضافة الفئة',
+        reviewListTitle: '📋 قائمة المراجعة (لم تُحفظ بعد)', saveEditBtn: 'حفظ التعديل',
         categoriesListTitle: 'متابعة ميزانية الفئات', filter7: 'آخر أسبوع', filter14: 'آخر أسبوعين', filter21: 'آخر ٣ أسابيع', filter30: 'شهر كامل',
         logExpenseTitle: 'تسجيل مصروف جديد', amountLabel: 'المبلغ', categoryLabel: 'الفئة', dateLabel: 'التاريخ', noteLabel: 'ملاحظة', addExpBtn: '+ تسجيل المصروف',
         txHistoryTitle: 'سجل المصروفات', exportBtn: 'تصدير Excel / CSV', totalSavedBanner: 'إجمالي المبلغ المحوّش', totalRemainingBanner: 'المتبقي للأهداف',
@@ -457,7 +502,8 @@
         nav4Title: 'Daily Purchases Log', nav4Desc: 'Select a day and log exact items bought by name & price',
         backupBtn: '💾 Save Backup', restoreBtn: '📂 Restore Backup', resetBtn: 'Reset Data', backHome: '← Home',
         setBudgetTitle: 'Total Monthly Budget', budgetInputLabel: 'Available Monthly Amount', saveBudgetBtn: 'Save Budget',
-        addCategoryTitle: 'Add Expense Category', catNameLabel: 'Category Name', catLimitLabel: 'Allocated Limit', addCatBtn: '+ Add Category',
+        addCategoryTitle: 'Organize Your Money', catNameLabel: 'Product', catLimitLabel: 'Allocated Limit', addCatBtn: '+ Add Category',
+        reviewListTitle: '📋 Review List (Not Saved Yet)', saveEditBtn: 'Save',
         categoriesListTitle: 'Category Budgets', filter7: 'Last Week', filter14: 'Last 2 Weeks', filter21: 'Last 3 Weeks', filter30: 'Full Month',
         logExpenseTitle: 'Log New Expense', amountLabel: 'Amount', categoryLabel: 'Category', dateLabel: 'Date', noteLabel: 'Note', addExpBtn: '+ Add Expense',
         txHistoryTitle: 'Expense History', exportBtn: 'Export Excel / CSV', totalSavedBanner: 'Total Saved', totalRemainingBanner: 'Remaining to Goals',
@@ -535,13 +581,47 @@
       return state.expenses.filter(e => { const d = new Date(e.date + 'T12:00:00'); return d >= cut && d <= now; }).sort((a,b) => b.date.localeCompare(a.date));
     }
     function saveMonthlyBudget() { const v = parseFloat(document.getElementById('monthly-budget-input').value); if (!isNaN(v) && v >= 0) { state.monthlyBudget = v; saveState(); renderAll(); showSavePopup(); } }
-    function addCategory() {
-      const n = document.getElementById('new-cat-name').value.trim(), l = parseFloat(document.getElementById('new-cat-limit').value);
+
+    function addCategoryDraft() {
+      const n = document.getElementById('new-cat-name').value.trim();
+      const l = parseFloat(document.getElementById('new-cat-limit').value);
       if (!n || isNaN(l) || l < 0) return;
-      state.categories.push({ id: 'c_' + Date.now(), nameAr: n, nameEn: n, limit: l });
-      document.getElementById('new-cat-name').value = ''; document.getElementById('new-cat-limit').value = '';
-      saveState(); renderAll(); showSavePopup();
+      pendingCategories.push({ id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), nameAr: n, nameEn: n, limit: l });
+      document.getElementById('new-cat-name').value = '';
+      document.getElementById('new-cat-limit').value = '';
+      renderPendingCategories();
     }
+    function removePendingCategory(idx) {
+      pendingCategories.splice(idx, 1);
+      renderPendingCategories();
+    }
+    function renderPendingCategories() {
+      const box = document.getElementById('pending-categories-box');
+      const list = document.getElementById('pending-categories-list');
+      const badge = document.getElementById('pending-count-badge');
+      if (!pendingCategories.length) {
+        box.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      badge.textContent = toDigits(pendingCategories.length);
+      list.innerHTML = pendingCategories.map((item, idx) => `
+        <div class="review-row">
+          <div><strong>${item.nameAr}</strong> — <span style="color:var(--primary);font-weight:700;">${formatMoney(item.limit)}</span></div>
+          <button class="btn btn-danger btn-sm" onclick="removePendingCategory(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+    function commitPendingCategories() {
+      if (!pendingCategories.length) return;
+      state.categories.push(...pendingCategories);
+      pendingCategories = [];
+      saveState();
+      renderAll();
+      showSavePopup();
+    }
+
     function deleteCategory(id) { if (confirm(t('deleteConfirm'))) { state.categories = state.categories.filter(c => c.id !== id); saveState(); renderAll(); } }
     function setFilterDays(d) { state.filterDays = d; saveState(); renderSpending(); }
     function addExpense() {
@@ -632,7 +712,7 @@
       r.onload = (e) => { try { state = mergeState(JSON.parse(e.target.result)); saveState(); applyTheme(); applyLang(); renderAll(); showSavePopup(); } catch(err) { alert('Invalid file'); } };
       r.readAsText(f); ev.target.value = '';
     }
-    function resetAllData() { if (confirm(t('resetConfirm'))) { state.monthlyBudget = 0; state.expenses = []; state.goals = []; state.customPurchases = []; saveState(); renderAll(); } }
+    function resetAllData() { if (confirm(t('resetConfirm'))) { state.monthlyBudget = 0; state.expenses = []; state.goals = []; state.customPurchases = []; pendingCategories = []; saveState(); renderAll(); } }
 
     function renderHome() {
       const name = state.lang === 'ar' ? (state.userNameAr || 'يوسف') : (state.userNameEn || 'Youssef');
@@ -643,6 +723,7 @@
     }
     function renderOrganize() {
       document.getElementById('monthly-budget-input').value = state.monthlyBudget;
+      renderPendingCategories();
       const alloc = state.categories.reduce((s,c)=>s+c.limit,0);
       document.getElementById('budget-allocation-summary').textContent = `${t('allocatedInfo')} ${formatMoney(alloc)} | ${t('unallocatedInfo')} ${formatMoney(state.monthlyBudget - alloc)}`;
       const mExp = getFilteredExpenses(30), el = document.getElementById('categories-list'); el.innerHTML = '';
