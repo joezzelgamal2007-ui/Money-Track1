@@ -338,9 +338,8 @@
         <div class="card-title" data-i18n="logExpenseTitle">تسجيل مصروف جديد</div>
         <div class="form-grid">
           <div class="form-group"><label data-i18n="amountLabel">المبلغ</label><input type="text" inputmode="decimal" class="num-only" id="exp-amount" /></div>
-          <div class="form-group"><label data-i18n="categoryLabel">الفئة</label><select id="exp-category"></select></div>
-          <div class="form-group"><label data-i18n="dateLabel">التاريخ</label><input type="date" id="exp-date" /></div>
-          <div class="form-group"><label data-i18n="noteLabel">ملاحظة</label><input type="text" id="exp-note" /></div>
+          <div class="form-group"><label data-i18n="categoryLabel">الفئة</label><input type="text" id="exp-category" autocomplete="off" /></div>
+          <div class="form-group full"><label data-i18n="dateLabel">التاريخ</label><input type="date" id="exp-date" /></div>
           <div class="form-group full"><button class="btn" onclick="addExpense()" data-i18n="addExpBtn">+ تسجيل المصروف</button></div>
         </div>
       </div>
@@ -574,6 +573,7 @@
 
     let pendingCategories = [];
     let currentView = 'home';
+    let lastKnownToday = todayStr();
 
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
@@ -644,6 +644,26 @@
       loadFromIDB((s) => { if (s) { state = mergeState(s); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); applyTheme(); applyLang(); renderAll(); } });
     }
 
+    /* Auto-refresh today's date in inputs whenever day changes or page becomes visible */
+    function syncDailyDateInputs(forceReset = false) {
+      const currentToday = todayStr();
+      const dayRolledOver = currentToday !== lastKnownToday;
+      lastKnownToday = currentToday;
+
+      const expDateEl = document.getElementById('exp-date');
+      if (expDateEl && (!expDateEl.value || forceReset || dayRolledOver)) {
+        expDateEl.value = currentToday;
+      }
+      if (dayRolledOver) {
+        state.selectedDay = currentToday;
+        const selDayEl = document.getElementById('selected-day-date');
+        const cpDateEl = document.getElementById('cp-item-date');
+        if (selDayEl) selDayEl.value = currentToday;
+        if (cpDateEl) cpDateEl.value = currentToday;
+        renderAll();
+      }
+    }
+
     /* Continuous Automatic Backup + Scheduled Daily 00:00 Backup */
     function getAutoBackups() {
       try {
@@ -655,7 +675,7 @@
 
     function saveAutoBackupsList(list) {
       try {
-        const trimmed = list.slice(0, 7); // Keep last 7 daily snapshots
+        const trimmed = list.slice(0, 7);
         localStorage.setItem(AUTO_BACKUPS_KEY, JSON.stringify(trimmed));
         saveToIDB(trimmed, 'dailyBackups');
       } catch (e) {}
@@ -690,15 +710,15 @@
     }
 
     function scheduleNextMidnightBackup() {
-      // Run immediately on load to ensure today's 00:00 backup exists
       triggerScheduledMidnightBackup(false);
+      syncDailyDateInputs(false);
 
-      // Calculate exact milliseconds until next 00:00:00 (midnight)
       const now = new Date();
       const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1, 0);
       const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
 
       setTimeout(() => {
+        syncDailyDateInputs(true);
         triggerScheduledMidnightBackup(false);
         scheduleNextMidnightBackup();
       }, msUntilMidnight);
@@ -755,7 +775,6 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         saveToIDB(state, 'appState');
-        // Also keep live rolling auto-backup updated continuously
         saveToIDB({ updatedAt: new Date().toISOString(), state }, 'liveAutoBackup');
         const b = document.getElementById('save-status-badge');
         if (b) {
@@ -765,7 +784,14 @@
       } catch (e) {}
     }
     window.addEventListener('beforeunload', () => { saveState(); saveNavPosition(); });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { saveState(); saveNavPosition(); } });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        saveState();
+        saveNavPosition();
+      } else {
+        syncDailyDateInputs(false);
+      }
+    });
 
     const i18n = {
       ar: {
@@ -786,7 +812,7 @@
         addCategoryTitle: 'نظم فلوسك', catNameLabel: 'المنتج', catLimitLabel: 'الحد المخصص', addCatBtn: '+ إضافة الفئة',
         reviewListTitle: '📋 قائمة المراجعة (لم تُحفظ بعد)', saveEditBtn: 'حفظ التعديل',
         categoriesListTitle: 'متابعة ميزانية الفئات', filter1: 'اليوم', filter7: 'آخر أسبوع', filter30: 'شهر كامل',
-        logExpenseTitle: 'تسجيل مصروف جديد', amountLabel: 'المبلغ', categoryLabel: 'الفئة', dateLabel: 'التاريخ', noteLabel: 'ملاحظة', addExpBtn: '+ تسجيل المصروف',
+        logExpenseTitle: 'تسجيل مصروف جديد', amountLabel: 'المبلغ', categoryLabel: 'الفئة', dateLabel: 'التاريخ', addExpBtn: '+ تسجيل المصروف',
         txHistoryTitle: 'سجل المصروفات', exportBtn: 'تصدير Excel / CSV', totalSavedBanner: 'إجمالي المبلغ المحوّش', totalRemainingBanner: 'المتبقي للأهداف',
         addGoalTitle: 'إضافة حاجة عايز تشتريها', goalNameLabel: 'اسم الحاجة', goalTargetLabel: 'السعر المستهدف', goalInitialLabel: 'مبلغ محوّش حالياً',
         goalPriorityLabel: 'الأولوية', prioHigh: 'عالية', prioMed: 'متوسطة', prioLow: 'عادية', addGoalBtn: '+ إضافة للقائمة', goalsListTitle: 'أهداف الشراء والادخار',
@@ -821,7 +847,7 @@
         addCategoryTitle: 'Organize Your Money', catNameLabel: 'Product', catLimitLabel: 'Allocated Limit', addCatBtn: '+ Add Category',
         reviewListTitle: '📋 Review List (Not Saved Yet)', saveEditBtn: 'Save',
         categoriesListTitle: 'Category Budgets', filter1: 'Today', filter7: 'Last Week', filter30: 'Full Month',
-        logExpenseTitle: 'Log New Expense', amountLabel: 'Amount', categoryLabel: 'Category', dateLabel: 'Date', noteLabel: 'Note', addExpBtn: '+ Add Expense',
+        logExpenseTitle: 'Log New Expense', amountLabel: 'Amount', categoryLabel: 'Category', dateLabel: 'Date', addExpBtn: '+ Add Expense',
         txHistoryTitle: 'Expense History', exportBtn: 'Export Excel / CSV', totalSavedBanner: 'Total Saved', totalRemainingBanner: 'Remaining to Goals',
         addGoalTitle: 'Add Item to Buy', goalNameLabel: 'Item Name', goalTargetLabel: 'Target Price', goalInitialLabel: 'Already Saved',
         goalPriorityLabel: 'Priority', prioHigh: 'High', prioMed: 'Medium', prioLow: 'Low', addGoalBtn: '+ Add to Wishlist', goalsListTitle: 'Purchase Goals',
@@ -857,6 +883,14 @@
     const getPeriodDays = (p) => p === 'daily' ? 1 : (p === 'weekly' ? 7 : 30);
     const getCatName = (c) => !c ? (state.lang === 'ar' ? 'عام' : 'General') : (state.lang === 'ar' ? c.nameAr : c.nameEn);
 
+    function getExpenseDisplayTitle(e) {
+      if (e.categoryText && e.categoryText.trim()) return e.categoryText.trim();
+      const matched = getAllCategories().find(c => c.id === e.categoryId);
+      if (matched) return getCatName(matched);
+      if (e.categoryId) return e.categoryId;
+      return state.lang === 'ar' ? 'مصروف' : 'Expense';
+    }
+
     function formatExcelDate(dateStr) {
       if (!dateStr) return '';
       const [y, m, d] = dateStr.split('-');
@@ -871,6 +905,10 @@
       const validViews = ['home','organize','spending','wishlist','customPeriod'];
       currentView = validViews.includes(v) ? v : 'home';
       validViews.forEach(x => document.getElementById(`view-${x}`).classList.toggle('hidden', x !== currentView));
+      if (currentView === 'spending') {
+        const expDateEl = document.getElementById('exp-date');
+        if (expDateEl) expDateEl.value = todayStr();
+      }
       renderAll();
       if (preserveScroll) {
         requestAnimationFrame(() => {
@@ -986,10 +1024,14 @@
     }
     function setFilterDays(d) { state.filterDays = d; saveState(); renderSpending(); }
     function addExpense() {
-      const a = parseFloat(sanitizeNumericValue(document.getElementById('exp-amount').value)), c = document.getElementById('exp-category').value, d = document.getElementById('exp-date').value || todayStr(), n = document.getElementById('exp-note').value.trim();
-      if (isNaN(a) || a <= 0) return;
-      state.expenses.unshift({ id: 'e_' + Date.now(), amount: a, categoryId: c, date: d, note: n });
-      document.getElementById('exp-amount').value = ''; document.getElementById('exp-note').value = '';
+      const a = parseFloat(sanitizeNumericValue(document.getElementById('exp-amount').value));
+      const catText = document.getElementById('exp-category').value.trim();
+      const d = document.getElementById('exp-date').value || todayStr();
+      if (isNaN(a) || a <= 0 || !catText) return;
+      state.expenses.unshift({ id: 'e_' + Date.now(), amount: a, categoryText: catText, date: d });
+      document.getElementById('exp-amount').value = '';
+      document.getElementById('exp-category').value = '';
+      document.getElementById('exp-date').value = todayStr();
       saveState(); renderAll(); showSavePopup();
     }
     function deleteExpense(id) {
@@ -1001,15 +1043,13 @@
       });
     }
     function exportCSV() {
-      const allCats = getAllCategories();
       const rows = [
-        ['التاريخ (Date)', 'اليوم (Day)', 'الفئة (Category)', 'المبلغ (Amount)', 'ملاحظة (Note)'],
+        ['التاريخ (Date)', 'اليوم (Day)', 'الفئة (Category)', 'المبلغ (Amount)'],
         ...getFilteredExpenses(state.filterDays).map(e => [
           formatExcelDate(e.date),
           getDayLabel(e.date),
-          '"' + getCatName(allCats.find(c=>c.id===e.categoryId)) + '"',
-          e.amount,
-          '"' + (e.note||'').replace(/"/g,'""') + '"'
+          '"' + getExpenseDisplayTitle(e).replace(/"/g,'""') + '"',
+          e.amount
         ])
       ];
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'}));
@@ -1028,10 +1068,9 @@
     }
     function markGoalPurchased(id) {
       const g = state.goals.find(x=>x.id===id); if (!g) return;
-      const defaultCatId = getActiveCategories()[0]?.id || getAllCategories()[0]?.id || 'c1';
       const msg = state.lang === 'ar' ? `تسجيل "${g.name}" كمصروف؟` : `Log "${g.name}" as expense?`;
       showAppConfirm(msg, () => {
-        state.expenses.unshift({ id:'e_'+Date.now(), amount:g.target, categoryId:defaultCatId, date:todayStr(), note:g.name });
+        state.expenses.unshift({ id:'e_'+Date.now(), amount:g.target, categoryText:g.name, date:todayStr() });
         state.goals = state.goals.filter(x=>x.id!==id);
         saveState();
         renderAll();
@@ -1150,7 +1189,7 @@
       const el = document.getElementById('categories-list');
       el.innerHTML = '';
       activeCats.forEach(c => {
-        const sp = periodExp.filter(e=>e.categoryId===c.id).reduce((s,e)=>s+e.amount,0);
+        const sp = periodExp.filter(e => e.categoryId === c.id || (e.categoryText && (e.categoryText.trim() === c.nameAr || e.categoryText.trim() === c.nameEn))).reduce((s,e)=>s+e.amount,0);
         const pct = c.limit > 0 ? Math.min(100, Math.round(sp/c.limit*100)) : (sp>0?100:0);
         const over = sp > c.limit, warn = !over && pct >= 80;
         el.innerHTML += `<div class="item-box"><div class="item-top"><strong>${getCatName(c)}</strong><div style="display:flex;align-items:center;gap:8px;"><span class="badge ${over?'badge-over':(warn?'badge-warn':'badge-ok')}">${over?t('overLimit'):t('withinLimit')} (${toDigits(pct)}%)</span><button class="btn btn-danger btn-sm" onclick="deleteCategory('${c.id}')">✕</button></div></div><div class="progress-wrap"><div class="progress-bar ${over?'over':(warn?'warn':'')}" style="width:${pct}%"></div></div><div style="font-size:13px;color:var(--text-muted);display:flex;justify-content:space-between;"><span>${t('spentOf')}: <b>${formatMoney(sp)}</b></span><span>${t('fromLimit')}: <b>${formatMoney(c.limit)}</b></span></div></div>`;
@@ -1158,12 +1197,8 @@
     }
 
     function renderSpending() {
-      const activeCats = getActiveCategories();
-      const allCats = getAllCategories();
-      const sel = document.getElementById('exp-category'), prev = sel.value;
-      sel.innerHTML = activeCats.map(c=>`<option value="${c.id}">${getCatName(c)}</option>`).join('');
-      if (prev && activeCats.some(c=>c.id===prev)) sel.value = prev;
-      if (!document.getElementById('exp-date').value) document.getElementById('exp-date').value = todayStr();
+      const expDateEl = document.getElementById('exp-date');
+      if (expDateEl) expDateEl.value = todayStr();
 
       document.querySelectorAll('.spend-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.days) === state.filterDays));
       document.getElementById('filtered-period-title').textContent = `${t('periodPrefix')} (${t('filter'+state.filterDays)})`;
@@ -1171,16 +1206,22 @@
       document.getElementById('filtered-total-badge').textContent = formatMoney(tot);
 
       const bd = document.getElementById('category-breakdown'); bd.innerHTML = '';
-      if (tot > 0) allCats.forEach(c => {
-        const cs = filt.filter(e=>e.categoryId===c.id).reduce((s,e)=>s+e.amount,0); if (cs <= 0) return;
-        const sh = Math.round(cs/tot*100);
-        bd.innerHTML += `<div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:13px;"><span>${getCatName(c)}</span><span><b>${formatMoney(cs)}</b> (${toDigits(sh)}%)</span></div><div class="progress-wrap" style="height:7px;"><div class="progress-bar" style="width:${sh}%"></div></div></div>`;
-      });
+      if (tot > 0) {
+        const grouped = {};
+        filt.forEach(e => {
+          const label = getExpenseDisplayTitle(e);
+          grouped[label] = (grouped[label] || 0) + e.amount;
+        });
+        Object.entries(grouped).forEach(([label, cs]) => {
+          const sh = Math.round(cs/tot*100);
+          bd.innerHTML += `<div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:13px;"><span>${label}</span><span><b>${formatMoney(cs)}</b> (${toDigits(sh)}%)</span></div><div class="progress-wrap" style="height:7px;"><div class="progress-bar" style="width:${sh}%"></div></div></div>`;
+        });
+      }
 
       const le = document.getElementById('expenses-list'); le.innerHTML = filt.length ? '' : `<p style="color:var(--text-muted);font-size:14px;text-align:center;padding:12px;">${t('noExpenses')}</p>`;
       filt.forEach(e => {
-        const cat = allCats.find(c=>c.id===e.categoryId);
-        le.innerHTML += `<div class="tx-row"><div><div class="tx-cat">${getCatName(cat)} ${e.note?`— <span style="font-weight:400;">${e.note}</span>`:''}</div><div class="tx-meta">${formatDayDate(e.date)}</div></div><div class="tx-right"><div class="tx-amount">- ${formatMoney(e.amount)}</div><button class="btn btn-danger btn-sm" onclick="deleteExpense('${e.id}')">✕</button></div></div>`;
+        const title = getExpenseDisplayTitle(e);
+        le.innerHTML += `<div class="tx-row"><div><div class="tx-cat">${title}</div><div class="tx-meta">${formatDayDate(e.date)}</div></div><div class="tx-right"><div class="tx-amount">- ${formatMoney(e.amount)}</div><button class="btn btn-danger btn-sm" onclick="deleteExpense('${e.id}')">✕</button></div></div>`;
       });
     }
 
