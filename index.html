@@ -360,6 +360,7 @@
       <div class="card">
         <div class="card-title" data-i18n="addGoalTitle">إضافة هدف للتحويش</div>
         <div class="form-grid">
+          <div class="form-group full"><label data-i18n="goalNameLabel">اسم الحاجة</label><input type="text" id="goal-name" /></div>
           <div class="form-group"><label data-i18n="goalTargetLabel">الهدف</label><input type="text" inputmode="decimal" class="num-only" id="goal-target" /></div>
           <div class="form-group"><label data-i18n="goalInitialLabel">تحويشة النهارده</label><input type="text" inputmode="decimal" class="num-only" id="goal-saved" value="0" /></div>
           <div class="form-group full"><label data-i18n="goalPriorityLabel">الأولوية</label><select id="goal-priority"><option value="high" data-i18n="prioHigh">عالية</option><option value="medium" selected data-i18n="prioMed">متوسطة</option><option value="low" data-i18n="prioLow">عادية</option></select></div>
@@ -813,7 +814,7 @@
         categoriesListTitle: 'متابعة ميزانية الفئات', filter1: 'اليوم', filter7: 'آخر أسبوع', filter30: 'شهر كامل',
         logExpenseTitle: 'تسجيل مصروف جديد', amountLabel: 'المبلغ', categoryLabel: 'الفئة', dateLabel: 'التاريخ', addExpBtn: '+ تسجيل المصروف',
         txHistoryTitle: 'سجل المصروفات', exportBtn: 'تصدير Excel / CSV', totalSavedBanner: 'إجمالي المبلغ المحوّش', totalRemainingBanner: 'المتبقي للأهداف',
-        addGoalTitle: 'إضافة هدف للتحويش', goalTargetLabel: 'الهدف', goalInitialLabel: 'تحويشة النهارده',
+        addGoalTitle: 'إضافة هدف للتحويش', goalNameLabel: 'اسم الحاجة', goalTargetLabel: 'الهدف', goalInitialLabel: 'تحويشة النهارده',
         goalPriorityLabel: 'الأولوية', prioHigh: 'عالية', prioMed: 'متوسطة', prioLow: 'عادية', addGoalBtn: '+ إضافة للتحويشة', goalsListTitle: 'أهداف التحويشة',
         selectDayTitle: 'حدد اليوم', selectDayLabel: 'حدد اليوم', logItemTitle: 'سجّل حاجة اشتريتها',
         itemDescLabel: 'اسم حاجة اشتريتها', enterItemPlaceholder: 'دخل الحاجة', enterPricePlaceholder: 'دخل السعر',
@@ -848,7 +849,7 @@
         categoriesListTitle: 'Category Budgets', filter1: 'Today', filter7: 'Last Week', filter30: 'Full Month',
         logExpenseTitle: 'Log New Expense', amountLabel: 'Amount', categoryLabel: 'Category', dateLabel: 'Date', addExpBtn: '+ Add Expense',
         txHistoryTitle: 'Expense History', exportBtn: 'Export Excel / CSV', totalSavedBanner: 'Total Saved', totalRemainingBanner: 'Remaining to Goals',
-        addGoalTitle: 'Add Savings Goal', goalTargetLabel: 'Goal', goalInitialLabel: "Today's Savings",
+        addGoalTitle: 'Add Savings Goal', goalNameLabel: 'Item Name', goalTargetLabel: 'Goal', goalInitialLabel: "Today's Savings",
         goalPriorityLabel: 'Priority', prioHigh: 'High', prioMed: 'Medium', prioLow: 'Low', addGoalBtn: '+ Add to Savings', goalsListTitle: 'Savings Goals',
         selectDayTitle: 'Select Day', selectDayLabel: 'Select Day', logItemTitle: 'Log Purchased Item',
         itemDescLabel: 'Item Name', enterItemPlaceholder: 'Enter item', enterPricePlaceholder: 'Enter price',
@@ -1056,11 +1057,13 @@
     }
 
     function addGoal() {
+      const n = document.getElementById('goal-name').value.trim();
       const tg = parseFloat(sanitizeNumericValue(document.getElementById('goal-target').value));
       const sv = parseFloat(sanitizeNumericValue(document.getElementById('goal-saved').value)) || 0;
       const pr = document.getElementById('goal-priority').value;
-      if (isNaN(tg) || tg <= 0) return;
-      state.goals.push({ id: 'g_' + Date.now(), target: tg, saved: Math.max(0, sv), priority: pr });
+      if (!n || isNaN(tg) || tg <= 0) return;
+      state.goals.push({ id: 'g_' + Date.now(), name: n, target: tg, saved: Math.max(0, sv), priority: pr });
+      document.getElementById('goal-name').value = '';
       document.getElementById('goal-target').value = '';
       document.getElementById('goal-saved').value = '0';
       saveState(); renderAll(); showSavePopup();
